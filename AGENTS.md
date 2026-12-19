@@ -32,6 +32,7 @@ Si lo que vas a hacer contradice estas reglas o `docs/` (zona protegida, depende
 - Cambios mínimos; strings de UI en ARB; `TODO(clinico|legal|etapa-N)`.
 
 ## Al terminar
+- **Cada commit o push con cambios de fondo actualiza [docs/13-estado-y-aprendizajes.md](docs/13-estado-y-aprendizajes.md)** (estado actual y una fila de aprendizaje por cada error o sorpresa), en el mismo commit. Sin secretos ni datos de pacientes.
 - App (`app/`): `fvm flutter analyze` (0 issues) + `fvm flutter test` (tras `fvm dart run build_runner build --delete-conflicting-outputs` si tocaste código generado).
 - Backend (`backend/`): `npm run lint:check`, `npm run typecheck`, `npm test`, `npm run test:e2e`. Si cambió la API: `npm run contract`.
 - Definition of Done: [docs/10](docs/10-calidad-y-pruebas.md).

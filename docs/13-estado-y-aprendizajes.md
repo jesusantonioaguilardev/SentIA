@@ -1,0 +1,26 @@
+# 13 · Estado del proyecto y aprendizajes
+
+Documento vivo. **Todo agente (y toda persona) que haga un commit o push con cambios de fondo lo actualiza en el mismo commit**: qué cambió en el estado y qué se aprendió de cada error o sorpresa. No inventes datos: si algo no está verificado, márcalo así.
+
+## Cómo actualizarlo
+1. En **Estado actual**: ajusta lo que cambió (qué funciona, qué falta, qué se decidió). Una línea por tema.
+2. En **Aprendizajes**: agrega una fila por cada error, sorpresa o decisión (arriba, la más reciente primero): fecha, qué pasó, causa, cómo se resolvió y qué regla queda para no repetirlo.
+3. Si el aprendizaje es una regla permanente, propón moverla a `AGENTS.md` o a `.kiro/steering/` (esos archivos son zona protegida: pregunta antes).
+4. Sin secretos, sin datos de pacientes, sin detalles explotables de seguridad.
+
+## Estado actual (2026-12-19)
+- **Etapa activa:** 0 · Fundaciones (ver `docs/02`).
+- **App móvil:** decisión del dueño de volver a **Kotlin + Compose** (ADR-0009, propuesto; la issue de migración está abierta). El código Flutter sigue en `app/` hasta que Kotlin compile en CI.
+- **Backend:** NestJS + Prisma + PostgreSQL. Pendientes principales: triaje, chat, voz en tiempo real y motor de evaluaciones (issues abiertas en GitHub).
+- **Audio y emociones con GPT-6.3 Astra:** solo investigación. Hay una issue de decisión y un spike; nada de captura de voz hasta cerrar decisión, consentimiento y validación legal/clínica.
+- **Agentes:** flujo de 4 carriles (2 Claude en Windows, 2 Kiro en WSL) en `tools/agents/`.
+
+## Aprendizajes
+| Fecha | Qué pasó | Causa | Resolución / regla |
+|---|---|---|---|
+| 2026-12-19 | Al abrir 4 agentes a la vez, `git worktree add` fallaba con "could not lock config file". | Varios procesos escribían `.git/config` al mismo tiempo. | Serializar la preparación de worktrees (flock en WSL, mutex en Windows). |
+| 2026-12-19 | La cuadrícula de paneles de Windows Terminal salía distinta cada vez. | El cambio de foco entre comandos encadenados de `wt` no se aplica a tiempo. | No depender del foco; abrir una ventana por carril. |
+| 2026-12-19 | Prompts multilínea como argumento son frágiles en `cmd`/PowerShell. | Comillas y saltos de línea se mezclan al pasar por shims `.cmd`. | El prompt va a `.agent-prompt.md` y el agente lo lee. |
+| 2026-12-19 | Scripts `.ps1` con acentos se leen mal en Windows PowerShell 5.1. | Sin BOM se interpretan como ANSI. | Mantener los `.ps1` en ASCII. |
+| 2026-12-19 | Issues escritas asumiendo que el repo era la app Kotlin, pero era Flutter + NestJS. | No se verificó el repo antes de escribir. | Verificar el repo destino (stack y docs) antes de crear issues. |
+| 2026-12-19 | El chat de texto del prototipo llamaba a `POST /chat`, que el servidor no tenía. | Endpoint nunca implementado. | Confirmar que existe el endpoint antes de afirmar que una función "funciona". |

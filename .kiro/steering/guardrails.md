@@ -30,4 +30,5 @@ Reglas completas y vinculantes: #[[file:AGENTS.md]] y #[[file:docs/11-guia-para-
 `[PENDIENTE]`, `[VALIDAR-LEGAL]`, `[VALIDAR-CLÍNICO]` = no implementar sin confirmación. En código: `TODO(clinico|legal|etapa-N)`.
 
 ## Al terminar
+En cada commit o push con cambios de fondo, actualiza #[[file:docs/13-estado-y-aprendizajes.md]] en el mismo commit (estado actual y una fila de aprendizaje por cada error o sorpresa).
 Resume qué cambiaste, qué verificaste y qué requiere validación humana. No abras un PR si el dueño no lo pidió.

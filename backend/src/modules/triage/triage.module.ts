@@ -20,6 +20,8 @@ import { TriageService } from './triage.service';
     { provide: LLM_PROVIDER, useClass: DisabledLlmProvider },
     { provide: CRISIS_FALLBACK, useClass: PendingCrisisFallback },
   ],
+  // El chat reutiliza el mismo proveedor y el mismo respaldo de crisis.
+  exports: [LLM_PROVIDER, CRISIS_FALLBACK],
 })
 export class TriageModule implements OnModuleInit {
   constructor(

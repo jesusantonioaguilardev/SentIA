@@ -4,6 +4,7 @@ src/main/kotlin/com/sentia/api/apis/ConsentsApi.kt
 src/main/kotlin/com/sentia/api/apis/HealthApi.kt
 src/main/kotlin/com/sentia/api/apis/MeApi.kt
 src/main/kotlin/com/sentia/api/apis/SafetyApi.kt
+src/main/kotlin/com/sentia/api/apis/TriageApi.kt
 src/main/kotlin/com/sentia/api/infrastructure/CollectionFormats.kt
 src/main/kotlin/com/sentia/api/infrastructure/ResponseExt.kt
 src/main/kotlin/com/sentia/api/models/AccountDeletionRequestDto.kt
@@ -22,4 +23,6 @@ src/main/kotlin/com/sentia/api/models/RegisterDto.kt
 src/main/kotlin/com/sentia/api/models/ResetPasswordDto.kt
 src/main/kotlin/com/sentia/api/models/SafetyResourceDto.kt
 src/main/kotlin/com/sentia/api/models/TokenPairDto.kt
+src/main/kotlin/com/sentia/api/models/TriageRequestDto.kt
+src/main/kotlin/com/sentia/api/models/TriageResultDto.kt
 src/main/kotlin/com/sentia/api/models/UpdateProfileDto.kt

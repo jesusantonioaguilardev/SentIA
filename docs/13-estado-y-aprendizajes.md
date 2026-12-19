@@ -26,6 +26,7 @@ Documento vivo. **Todo agente (y toda persona) que haga un commit o push con cam
 ## Aprendizajes
 | Fecha | Qué pasó | Causa | Resolución / regla |
 |---|---|---|---|
+| 2026-12-19 | Tras fusionar `main` en la rama, el cliente Kotlin quedó desactualizado (llegó `POST /v1/triage` en `openapi.yaml`). | El cliente Kotlin aún no se regenera con `npm run contract` y el CI no lo vigila. | Después de cada merge que toque `backend/openapi.yaml`, regenerar con `--generator-key kotlin` hasta que esté en `npm run contract`. |
 | 2026-12-19 | El emulador arrancado desde *quick boot* respondía "Broken pipe" al servicio de paquetes y `adb install` se quedaba colgado. | Snapshot del emulador en mal estado. | Arrancar en frío con `-no-snapshot-load`. |
 | 2026-12-19 | `gradlew clean assemble…` en una sola invocación falló en KSP con archivos generados inexistentes (`BuildConfig.java`, `sentia-api.jar`). | `clean` y build en la misma invocación, con variantes en paralelo, compiten por las mismas salidas. | No combinar `clean` con tareas de build; si KSP no encuentra salidas generadas, repetir el build sin `clean`. |
 | 2026-12-19 | Con Kotlin 2.5.0 falló `hiltJavaCompile` ("maximum supported version is 2.4.0"). | Hilt 2.61 trae un `kotlin-metadata-jvm` que solo lee metadata hasta Kotlin 2.4. | Quedarse en Kotlin 2.4.21 hasta que Hilt soporte 2.5; subir Kotlin solo compilando con KSP/Hilt. |

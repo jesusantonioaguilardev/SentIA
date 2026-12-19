@@ -14,6 +14,24 @@
           "pubAuthor": "SentIA",
           "serializationLibrary": "json_serializable"
         }
+      },
+      "kotlin": {
+        "generatorName": "kotlin",
+        "inputSpec": "#{cwd}/openapi.yaml",
+        "output": "#{cwd}/../app/android-kotlin/sentia-api",
+        "additionalProperties": {
+          "library": "jvm-retrofit2",
+          "serializationLibrary": "kotlinx_serialization",
+          "useCoroutines": true,
+          "useResponseAsReturnType": true,
+          "packageName": "com.sentia.api",
+          "enumPropertyNaming": "UPPERCASE",
+          "dateLibrary": "string",
+          "omitGradleWrapper": true
+        },
+        "typeMappings": {
+          "number": "kotlin.Double"
+        }
       }
     }
   }

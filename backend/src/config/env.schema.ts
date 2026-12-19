@@ -59,6 +59,19 @@ export const envSchema = z.object({
   /** Límites por usuario; al superarlos se responde sin LLM, nunca con error. */
   TRIAGE_MAX_CALLS_PER_MINUTE: z.coerce.number().int().positive().default(6),
   TRIAGE_MAX_CALLS_PER_DAY: z.coerce.number().int().positive().default(100),
+
+  // ─── IA: chat (docs/07). Usa LLM_PROVIDER; valores de costo ajustables ───
+  CHAT_LLM_MODEL: z.string().default(''),
+  CHAT_LLM_TIMEOUT_MS: z.coerce.number().int().positive().default(20000),
+  /** Tope de tokens de salida por respuesta (control de costo). */
+  CHAT_LLM_MAX_OUTPUT_TOKENS: z.coerce.number().int().positive().default(500),
+  /** Límites por usuario; al superarlos responde 429 (la crisis nunca se limita). */
+  CHAT_MAX_MESSAGES_PER_MINUTE: z.coerce.number().int().positive().default(10),
+  CHAT_MAX_MESSAGES_PER_DAY: z.coerce.number().int().positive().default(200),
+  /** Historial en memoria: turnos y caracteres que se envían como contexto. */
+  CHAT_HISTORY_MAX_MESSAGES: z.coerce.number().int().positive().default(20),
+  CHAT_HISTORY_MAX_CHARS: z.coerce.number().int().positive().default(8000),
+  CHAT_SESSION_TTL_MINUTES: z.coerce.number().int().positive().default(30),
 });
 
 export type Env = z.infer<typeof envSchema>;

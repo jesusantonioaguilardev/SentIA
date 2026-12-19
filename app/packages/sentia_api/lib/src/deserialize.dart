@@ -1,4 +1,6 @@
 import 'package:sentia_api/src/model/account_deletion_request_dto.dart';
+import 'package:sentia_api/src/model/chat_events_doc.dart';
+import 'package:sentia_api/src/model/chat_request_dto.dart';
 import 'package:sentia_api/src/model/confirm_deletion_dto.dart';
 import 'package:sentia_api/src/model/consent_document_dto.dart';
 import 'package:sentia_api/src/model/consent_status_dto.dart';
@@ -38,6 +40,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return (value is double ? value : double.parse('$value')) as ReturnType;
         case 'AccountDeletionRequestDto':
           return AccountDeletionRequestDto.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ChatEventsDoc':
+          return ChatEventsDoc.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ChatRequestDto':
+          return ChatRequestDto.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ConfirmDeletionDto':
           return ConfirmDeletionDto.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ConsentDocumentDto':

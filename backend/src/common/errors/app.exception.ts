@@ -11,7 +11,9 @@ export type AppErrorCode =
   | 'REFRESH_REUSED'
   | 'CONSENT_REQUIRED'
   | 'DOCUMENT_NOT_CURRENT'
-  | 'UNAUTHORIZED';
+  | 'UNAUTHORIZED'
+  | 'RATE_LIMITED'
+  | 'CHAT_UNAVAILABLE';
 
 /** Error de negocio con código estable; el filtro lo serializa sin detalles internos. */
 export class AppException extends HttpException {

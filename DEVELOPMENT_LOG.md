@@ -2,6 +2,12 @@
 
 Este documento registra los cambios, decisiones arquitectónicas y comandos utilizados en el proyecto para mantener un control total y facilitar el aprendizaje.
 
+## 2026-12-19 - App Kotlin: esqueleto (issue #40)
+
+- `app/android-kotlin/`: proyecto Gradle (Kotlin + Compose + Hilt), flavors `dev`/`staging`/`prod` con `applicationId` `com.sentia.app`, tema "Serena & Calma", `Result`/`Failure`, `AppConfig` por flavor y pantalla de estado mínima. Sin claves de proveedores.
+- Comandos (desde `app/android-kotlin/`): `./gradlew assembleDevDebug testDevDebugUnitTest`. Requiere JDK 21 y la plataforma Android 37.2.
+- El código Flutter no se toca; se retira en un PR aparte cuando Kotlin compile en CI.
+
 ## 2026-12-19 - Kiro, flujo multi-agente y decisión de volver a Kotlin
 
 - Decisión del dueño: la app móvil vuelve a **Kotlin + Jetpack Compose** (ADR-0009, propuesto); el backend sigue en NestJS.

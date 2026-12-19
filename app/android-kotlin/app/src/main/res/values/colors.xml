@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Solo para el fondo de ventana al arrancar; la paleta completa vive en Color.kt. -->
+    <color name="surface">#FFF3FBFF</color>
+</resources>

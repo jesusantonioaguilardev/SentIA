@@ -11,6 +11,8 @@ Documento vivo. **Todo agente (y toda persona) que haga un commit o push con cam
 ## Estado actual (2026-12-19)
 - **Etapa activa:** 0 · Fundaciones (ver `docs/02`).
 - **App móvil:** decisión del dueño de volver a **Kotlin + Compose** (ADR-0009, propuesto; la issue de migración está abierta). El código Flutter sigue en `app/` hasta que Kotlin compile en CI.
+- **App Kotlin (issue #40, en curso):** vive temporalmente en `app/android-kotlin/` porque la raíz de `app/` sigue ocupada por Flutter. **Al retirar Flutter (PR aparte) se mueve a `app/` con `git mv`.** Compila `assembleDevDebug` con flavors `dev`/`staging`/`prod` (`com.sentia.app[.dev|.staging]`).
+- **Versiones Kotlin verificadas compilando (2026-12-19):** Gradle 9.9.4, AGP 9.5.3 (Kotlin integrado), Kotlin 2.4.21, KSP 2.3.16, Hilt 2.61, Compose BOM 2026.12.00, core-ktx 1.20.0, activity-compose 1.13.1, lifecycle 2.11.1, navigation-compose 2.10.2, hilt-navigation-compose 1.4.0, JDK 21, `compileSdk` 37.2, `targetSdk` 36, `minSdk` 24 (pendiente en docs/12).
 - **Backend:** NestJS + Prisma + PostgreSQL. Pendientes principales: triaje, chat, voz en tiempo real y motor de evaluaciones (issues abiertas en GitHub).
 - **Audio y emociones con GPT-6.3 Astra:** solo investigación. Hay una issue de decisión y un spike; nada de captura de voz hasta cerrar decisión, consentimiento y validación legal/clínica.
 - **Agentes:** flujo de 4 carriles (2 Claude en Windows, 2 Kiro en WSL) en `tools/agents/`.
@@ -18,6 +20,9 @@ Documento vivo. **Todo agente (y toda persona) que haga un commit o push con cam
 ## Aprendizajes
 | Fecha | Qué pasó | Causa | Resolución / regla |
 |---|---|---|---|
+| 2026-12-19 | AndroidX actual (core 1.20, Compose 1.13) no compilaba con `compileSdk 36`. | Esas versiones exigen compilar contra Android 37.1 o mayor. | Instalar `platforms;android-37.2` con `sdkmanager` y declarar `compileSdk { version = release(37) { minorApiLevel = 2 } }`. El CI de Android necesitará esa plataforma. |
+| 2026-12-19 | AGP 9 rechazó `resValue` en los flavors. | En AGP 9 `resValues` viene desactivado por defecto. | Activar `buildFeatures { resValues = true }`. |
+| 2026-12-19 | `local.properties` escrito con `echo` desde Git Bash rompió Gradle (error de codificación unicode). | Las barras invertidas de la ruta de Windows se interpretaron como escapes. | Escribir `sdk.dir` con barras normales (`C:/Users/...`). |
 | 2026-12-19 | Al abrir 4 agentes a la vez, `git worktree add` fallaba con "could not lock config file". | Varios procesos escribían `.git/config` al mismo tiempo. | Serializar la preparación de worktrees (flock en WSL, mutex en Windows). |
 | 2026-12-19 | La cuadrícula de paneles de Windows Terminal salía distinta cada vez. | El cambio de foco entre comandos encadenados de `wt` no se aplica a tiempo. | No depender del foco; abrir una ventana por carril. |
 | 2026-12-19 | Prompts multilínea como argumento son frágiles en `cmd`/PowerShell. | Comillas y saltos de línea se mezclan al pasar por shims `.cmd`. | El prompt va a `.agent-prompt.md` y el agente lo lee. |

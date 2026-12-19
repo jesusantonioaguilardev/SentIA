@@ -56,7 +56,8 @@ function New-PaneCommand([string]$lane) {
   }
   $extra = "--base $BaseRef"
   if ($NoAgents) { $extra += ' --no-agent' }
-  return "wsl.exe -d $Distro -e bash -l $script $lane $extra"
+  # Cada ventana es su propio PowerShell; el de Kiro entra a WSL desde ahi.
+  return "powershell.exe -NoLogo -NoExit -Command wsl.exe -d $Distro -e bash -l $script $lane $extra"
 }
 
 foreach ($lane in $Lanes) {

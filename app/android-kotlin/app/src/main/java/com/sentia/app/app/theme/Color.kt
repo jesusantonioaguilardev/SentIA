@@ -45,8 +45,9 @@ internal val LightColors = lightColorScheme(
     surfaceContainerHighest = Color(0xFFDBE4E9),
 )
 
-// El diseño solo define el modo claro; esta deriva de los mismos tonos con
-// contraste AA. TODO(etapa-1): validar con diseño.
+// POR VALIDAR (ADR-0008): el diseño solo define el modo claro; esta deriva de
+// los mismos tonos con contraste AA (ver ThemeContrastTest).
+// TODO(etapa-1): validar con diseño.
 internal val DarkColors = darkColorScheme(
     primary = Color(0xFF9CCDED),
     onPrimary = Color(0xFF00344B),

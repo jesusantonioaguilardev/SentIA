@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.sp
 // Escala tipográfica de docs/design/DESIGN.md (variantes móviles).
 // TODO(etapa-1): fuente Plus Jakarta Sans; empaquetarla o usar fuentes
 // descargables requiere aprobar el recurso/dependencia. Hoy: fuente del sistema.
+// Es el único lugar donde se elige la fuente: cambiarla aquí cambia toda la app.
 private val Family = FontFamily.Default
 
 private fun style(size: Int, weight: Int, lineHeight: Int, letterSpacing: Double) = TextStyle(

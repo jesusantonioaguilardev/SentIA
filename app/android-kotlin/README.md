@@ -20,10 +20,14 @@ Flavors: `dev` (`.dev`, backend en `10.0.2.2:3000`), `staging` (`.staging`) y `p
 app/src/main/java/com/sentia/app/
   app/         raíz de navegación y tema "Serena & Calma"
   core/        config, error (Result/Failure), network, routing
+  shared/components/  componentes del sistema de diseño + ComponentCatalog (previews)
   features/<x>/{data,domain,presentation}
 sentia-api/    cliente GENERADO desde backend/openapi.yaml — no editar a mano
 ```
 Dependencias `presentation → domain ← data`; `domain` sin Android ni Retrofit. Ejemplo de referencia: `features/status`.
+
+## Sistema de diseño
+Tokens en `app/theme/` (`Tokens.kt`: espaciado, rellenos, radios, formas, bordes, elevación, tamaños; `Color.kt` y `SentiaColors.kt`; `Type.kt`). Las pantallas usan los componentes de `shared/components/` y nunca escriben colores, tamaños ni fuentes a mano. Rojo (`colorScheme.error`) solo para crisis y errores. El modo oscuro es derivado y está **por validar** (ADR-0008); `ThemeContrastTest` comprueba contraste AA en ambos temas. Para revisar los componentes, abre las previews de `ComponentCatalog.kt` en Android Studio.
 
 ## Cliente de la API
 Tras cambiar `backend/openapi.yaml`, desde `backend/`:

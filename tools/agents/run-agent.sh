@@ -24,7 +24,7 @@ done
 
 line="$(grep -vE '^\s*(#|$)' "$CONF" | awk -F'|' -v l="$lane" '$1==l {print; exit}')"
 [ -n "$line" ] || { echo "Carril desconocido: $lane (revisa $CONF)" >&2; exit 2; }
-IFS='|' read -r _ tool issue scope <<<"$line"
+IFS='|' read -r _ tool issue model scope <<<"$line"
 [ "$tool" = kiro ] || echo "AVISO: el carril $lane es de '$tool'; esta terminal (WSL) está pensada para Kiro." >&2
 branch="agent/${lane}-${issue}"
 wt="$WT_ROOT/$lane"
@@ -72,7 +72,7 @@ if [ "$NO_AGENT" = 1 ]; then
 else
   command -v kiro-cli >/dev/null || { echo "kiro-cli no está instalado en WSL" >&2; exec bash -l; }
   echo "Kiro puede preguntar si confías en este espacio de trabajo: responde que sí para que cargue .kiro/steering."
-  kiro-cli chat "Lee el archivo .agent-prompt.md de este directorio y sigue sus instrucciones al pie de la letra." || true
+  kiro-cli chat ${model:+--model "$model"} "Lee el archivo .agent-prompt.md de este directorio y sigue sus instrucciones al pie de la letra." || true
 fi
 
 echo; echo "La sesión terminó. Esta terminal sigue abierta en $wt"

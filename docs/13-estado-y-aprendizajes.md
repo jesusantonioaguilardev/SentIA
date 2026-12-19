@@ -18,6 +18,7 @@ Documento vivo. **Todo agente (y toda persona) que haga un commit o push con cam
 ## Aprendizajes
 | Fecha | Qué pasó | Causa | Resolución / regla |
 |---|---|---|---|
+| 2026-12-19 | Los carriles de Claude usaban el modelo por defecto (grande y costoso). | No había forma de elegir modelo por carril. | Columna `modelo` en `tools/agents/agents.conf` (Sonnet para código); el agente principal audita los resultados. |
 | 2026-12-19 | Al abrir 4 agentes a la vez, `git worktree add` fallaba con "could not lock config file". | Varios procesos escribían `.git/config` al mismo tiempo. | Serializar la preparación de worktrees (flock en WSL, mutex en Windows). |
 | 2026-12-19 | La cuadrícula de paneles de Windows Terminal salía distinta cada vez. | El cambio de foco entre comandos encadenados de `wt` no se aplica a tiempo. | No depender del foco; abrir una ventana por carril. |
 | 2026-12-19 | Prompts multilínea como argumento son frágiles en `cmd`/PowerShell. | Comillas y saltos de línea se mezclan al pasar por shims `.cmd`. | El prompt va a `.agent-prompt.md` y el agente lo lee. |

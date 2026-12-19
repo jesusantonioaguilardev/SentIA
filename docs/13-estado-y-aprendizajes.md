@@ -13,11 +13,13 @@ Documento vivo. **Todo agente (y toda persona) que haga un commit o push con cam
 - **App móvil:** decisión del dueño de volver a **Kotlin + Compose** (ADR-0009, propuesto; la issue de migración está abierta). El código Flutter sigue en `app/` hasta que Kotlin compile en CI.
 - **Backend:** NestJS + Prisma + PostgreSQL. Pendientes principales: triaje, chat, voz en tiempo real y motor de evaluaciones (issues abiertas en GitHub).
 - **Audio y emociones con GPT-6.3 Astra:** solo investigación. Hay una issue de decisión y un spike; nada de captura de voz hasta cerrar decisión, consentimiento y validación legal/clínica.
+- **Motor de evaluaciones (#45):** `backend/src/modules/assessments/` tiene esquema zod de definiciones, scoring puro (suma + bandas + reglas de seguridad) y cargador de `definitions/<code>.v<n>.json`; probado solo con un instrumento sintético. Sin contenido real de ASQ/TOP-8 (falta hoja de referencia, licencia y versión validadas [VALIDAR-CLÍNICO] [VALIDAR-LEGAL]), sin persistencia ni cifrado (`prisma/`, PR aparte con autorización) y sin integración con SafetyGate (bloqueada por el mapeo ASQ→nivel en `docs/12`). HAM-A queda fuera: `docs/02` la reserva al especialista; inferirla del comportamiento sería una decisión nueva con validación clínica y legal.
 - **Agentes:** flujo de 4 carriles (2 Claude en Windows, 2 Kiro en WSL) en `tools/agents/`.
 
 ## Aprendizajes
 | Fecha | Qué pasó | Causa | Resolución / regla |
 |---|---|---|---|
+| 2026-12-19 | En el carril kiro-2 (WSL) no corrían lint ni tests del backend. | WSL solo tenía el `npm` de Windows (rutas UNC no soportadas) y no había `node_modules`; además `npm ci` dio timeout de red. | Instalar Node de Linux y usar `npm ci --fetch-timeout=120000 --fetch-retries=5`. Verificar el entorno antes de escribir código; no hacer commit sin correr lint, typecheck y tests. |
 | 2026-12-19 | Al abrir 4 agentes a la vez, `git worktree add` fallaba con "could not lock config file". | Varios procesos escribían `.git/config` al mismo tiempo. | Serializar la preparación de worktrees (flock en WSL, mutex en Windows). |
 | 2026-12-19 | La cuadrícula de paneles de Windows Terminal salía distinta cada vez. | El cambio de foco entre comandos encadenados de `wt` no se aplica a tiempo. | No depender del foco; abrir una ventana por carril. |
 | 2026-12-19 | Prompts multilínea como argumento son frágiles en `cmd`/PowerShell. | Comillas y saltos de línea se mezclan al pasar por shims `.cmd`. | El prompt va a `.agent-prompt.md` y el agente lo lee. |

@@ -8,6 +8,7 @@ Este documento registra los cambios, decisiones arquitectónicas y comandos util
 - Interfaz `LlmProvider` mínima dentro de `triage/llm/` (se mudará a `modules/ai`). Único proveedor: `none` (proveedor principal [PENDIENTE]); modelo, timeout, tokens y límites por config (`TRIAGE_*`).
 - Respaldo de crisis como puerto `CrisisFallback`; corre siempre y se toma el máximo. Implementación marcador (devuelve 0) hasta el léxico de #30.
 - Con urgencia ≥ 2 no se devuelve texto generado (docs/08). En prod no se llama al LLM mientras el prompt no tenga aprobación clínica.
+- Protección de arranque: con `LLM_PROVIDER` distinto de `none` y el respaldo marcador, la app no inicia (falta léxico de #30).
 - Límite por usuario en memoria (por minuto y por día); sin tabla `risk_events` aún (requiere migración).
 - `openapi.yaml` y cliente Dart regenerados.
 

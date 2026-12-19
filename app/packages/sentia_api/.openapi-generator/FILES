@@ -5,6 +5,9 @@ build.yaml
 doc/AccountDeletionApi.md
 doc/AccountDeletionRequestDto.md
 doc/AuthApi.md
+doc/ChatApi.md
+doc/ChatEventsDoc.md
+doc/ChatRequestDto.md
 doc/ConfirmDeletionDto.md
 doc/ConsentDocumentDto.md
 doc/ConsentStatusDto.md
@@ -32,6 +35,7 @@ lib/sentia_api.dart
 lib/src/api.dart
 lib/src/api/account_deletion_api.dart
 lib/src/api/auth_api.dart
+lib/src/api/chat_api.dart
 lib/src/api/consents_api.dart
 lib/src/api/health_api.dart
 lib/src/api/me_api.dart
@@ -44,6 +48,8 @@ lib/src/auth/bearer_auth.dart
 lib/src/auth/oauth.dart
 lib/src/deserialize.dart
 lib/src/model/account_deletion_request_dto.dart
+lib/src/model/chat_events_doc.dart
+lib/src/model/chat_request_dto.dart
 lib/src/model/confirm_deletion_dto.dart
 lib/src/model/consent_document_dto.dart
 lib/src/model/consent_status_dto.dart
@@ -63,3 +69,6 @@ lib/src/model/triage_request_dto.dart
 lib/src/model/triage_result_dto.dart
 lib/src/model/update_profile_dto.dart
 pubspec.yaml
+test/chat_api_test.dart
+test/chat_events_doc_test.dart
+test/chat_request_dto_test.dart

@@ -14,6 +14,8 @@ import 'package:sentia_api/src/model/register_dto.dart';
 import 'package:sentia_api/src/model/reset_password_dto.dart';
 import 'package:sentia_api/src/model/safety_resource_dto.dart';
 import 'package:sentia_api/src/model/token_pair_dto.dart';
+import 'package:sentia_api/src/model/triage_request_dto.dart';
+import 'package:sentia_api/src/model/triage_result_dto.dart';
 import 'package:sentia_api/src/model/update_profile_dto.dart';
 
 final _regList = RegExp(r'^List<(.*)>$');
@@ -66,6 +68,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return SafetyResourceDto.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TokenPairDto':
           return TokenPairDto.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'TriageRequestDto':
+          return TriageRequestDto.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'TriageResultDto':
+          return TriageResultDto.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UpdateProfileDto':
           return UpdateProfileDto.fromJson(value as Map<String, dynamic>) as ReturnType;
         default:

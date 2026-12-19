@@ -33,6 +33,10 @@ Mientras este PR no esté fusionado, corta los worktrees desde su rama (`-BaseRe
 ```
 Opciones: `-Lanes claude-1,kiro-1`, `-Distro <nombre>`, `-RepoPath <ruta en WSL>`, `-BaseRef <rama>`.
 
+## Variables de entorno (.env) para todos los worktrees
+
+`.\tools\agents\sync-env.ps1` crea un maestro **fuera del repo** (`~\.sentia\backend.env`, con secretos de desarrollo generados al azar) y lo copia a `backend/.env` de todos los worktrees, de Windows y de WSL. Pon tu `OPENAI_API_KEY` solo en el maestro y vuelve a correr el script. `.env` está ignorado por git; la clave nunca va al repo ni al chat.
+
 ## Qué hace cada carril
 
 Edita [agents.conf](agents.conf): `carril|herramienta|issue|alcance`. Reglas para repartir:

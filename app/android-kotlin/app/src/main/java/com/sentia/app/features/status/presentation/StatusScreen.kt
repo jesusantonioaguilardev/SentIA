@@ -15,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -33,13 +34,13 @@ import com.sentia.app.app.theme.Spacing
 import com.sentia.app.core.error.messageRes
 
 @Composable
-fun StatusScreen(viewModel: StatusViewModel = hiltViewModel()) {
+fun StatusScreen(onOpenChat: () -> Unit, viewModel: StatusViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    StatusContent(state = state, onRetry = viewModel::refresh)
+    StatusContent(state = state, onRetry = viewModel::refresh, onOpenChat = onOpenChat)
 }
 
 @Composable
-internal fun StatusContent(state: StatusUiState, onRetry: () -> Unit) {
+internal fun StatusContent(state: StatusUiState, onRetry: () -> Unit, onOpenChat: () -> Unit) {
     Scaffold { padding ->
         Box(
             modifier = Modifier
@@ -77,6 +78,13 @@ internal fun StatusContent(state: StatusUiState, onRetry: () -> Unit) {
                     ) {
                         Text(stringResource(R.string.status_retry))
                     }
+                }
+                // Acceso temporal hasta que exista la navegación principal (Etapa 1).
+                TextButton(
+                    onClick = onOpenChat,
+                    modifier = Modifier.heightIn(min = A11y.minTouchTarget),
+                ) {
+                    Text(stringResource(R.string.status_open_chat))
                 }
             }
         }

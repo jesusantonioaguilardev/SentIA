@@ -7,6 +7,7 @@ Este documento registra los cambios, decisiones arquitectónicas y comandos util
 - `app/android-kotlin/`: proyecto Gradle (Kotlin + Compose + Hilt), flavors `dev`/`staging`/`prod` con `applicationId` `com.sentia.app`, tema "Serena & Calma", `Result`/`Failure`, `AppConfig` por flavor y pantalla de estado mínima. Sin claves de proveedores.
 - Comandos (desde `app/android-kotlin/`): `./gradlew assembleDevDebug testDevDebugUnitTest`. Requiere JDK 21 y la plataforma Android 37.2.
 - Cliente generado `:sentia-api` (Retrofit + kotlinx.serialization) desde `backend/openapi.yaml`; `core/network` arma Retrofit/OkHttp sin logging de cuerpos. Feature `status` completo (domain → data → ViewModel → pantalla) como referencia, con tests.
+- `AuthRepository` (solo interfaz) y chat de vista previa con repositorio falso que no genera respuestas (hasta #44).
 - El código Flutter no se toca; se retira en un PR aparte cuando Kotlin compile en CI.
 
 ## 2026-12-19 - Kiro, flujo multi-agente y decisión de volver a Kotlin

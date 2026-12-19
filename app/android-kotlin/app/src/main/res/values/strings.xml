@@ -9,6 +9,15 @@
     <string name="status_server_degraded">El servidor responde, pero la base de datos no está disponible</string>
     <string name="status_checking">Comprobando conexión…</string>
     <string name="status_retry">Reintentar</string>
+    <string name="status_open_chat">Abrir el chat (vista previa)</string>
+
+    <string name="chat_title">Chat</string>
+    <string name="chat_preview_banner">Vista previa: el asistente todavía no está conectado y no responderá. Lo que escribas no se envía ni se guarda.</string>
+    <string name="chat_empty">Escribe un mensaje para empezar.</string>
+    <string name="chat_input_hint">Cuéntame, te escucho…</string>
+    <string name="chat_send">Enviar</string>
+    <string name="chat_author_user">Tú</string>
+    <string name="chat_author_assistant">Asistente de IA</string>
 
     <string name="error_network">No hay conexión. Revisa tu internet e inténtalo de nuevo.</string>
     <string name="error_server">Algo salió mal de nuestro lado. Inténtalo en unos minutos.</string>

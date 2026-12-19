@@ -5,7 +5,7 @@ Solo audio sintético o grabado por el equipo con su consentimiento. Nunca audio
 
 ## Requisitos
 - Node >= 22 (sin dependencias). Sin `npm install`.
-- `OPENAI_API_KEY` en el entorno o en un `.env` local ignorado por git (cárgalo con `set -a; . ../../../.env; set +a`). Nunca en el repo ni en prompts. Usa una clave propia del spike con límite de gasto.
+- `OPENAI_API_KEY` en el entorno o en un `.env` local ignorado por git (cárgalo con `node --env-file=../../../.env run.mjs ...`; no uses `source`, el `.env` del backend no es válido para el shell). Nunca en el repo ni en prompts. Usa una clave propia del spike con límite de gasto.
 
 ## Variables
 | Variable | Por defecto | Uso |
@@ -22,7 +22,7 @@ node run.mjs models            # confirma el ID exacto en la API en vivo
 node run.mjs synth             # crea samples/ con silencio, ruido y tono (5, 15, 30 s) + variante ruidosa
 node run.mjs tts --formats wav,mp3   # habla sintética con la TTS del proveedor (texts.json)
 node run.mjs run --dry-run     # lista lo que se probaría, sin llamar a la API
-node run.mjs run --reps 3      # latencia, tokens, validez del JSON, "no determinable" y consistencia
+node run.mjs run --reps 3 --only silence-5s  # --only filtra por nombre      # latencia, tokens, validez del JSON, "no determinable" y consistencia
 node --test lib.test.mjs               # pruebas de las utilidades
 ```
 Para habla sintética (acentos, formatos mp3/m4a/webm/ogg/pcm) copia los archivos a `samples/`. `samples/` y `results/` están en `.gitignore`.

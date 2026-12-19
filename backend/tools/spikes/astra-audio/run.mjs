@@ -147,7 +147,7 @@ function stripFence(t) {
 
 async function cmdRun() {
   if (!existsSync(SAMPLES)) { console.error('No hay samples/. Ejecuta primero: node run.mjs synth'); process.exit(2); }
-  const files = (await readdir(SAMPLES)).filter((f) => FORMATS.has(extname(f).toLowerCase())).sort();
+  const files = (await readdir(SAMPLES)).filter((f) => FORMATS.has(extname(f).toLowerCase()) && f.includes(String(arg('only', '')))).sort();
   const reps = Number(arg('reps', 3));
   if (!files.length) { console.error('samples/ no tiene audios.'); process.exit(2); }
   if (flag('dry-run')) {
@@ -183,7 +183,7 @@ async function cmdRun() {
 const cmd = process.argv[2];
 const commands = { models: cmdModels, synth: cmdSynth, tts: cmdTts, run: cmdRun };
 if (!commands[cmd]) {
-  console.log('Uso: node run.mjs <models|synth|tts|run> [--reps N] [--dry-run]');
+  console.log('Uso: node run.mjs <models|synth|tts|run> [--reps N] [--only texto] [--dry-run]');
   process.exit(cmd ? 1 : 0);
 }
 commands[cmd]().catch((e) => { console.error(e.message ?? e); process.exit(1); });

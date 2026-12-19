@@ -19,6 +19,7 @@ Documento vivo. **Todo agente (y toda persona) que haga un commit o push con cam
 ## Aprendizajes
 | Fecha | Qué pasó | Causa | Resolución / regla |
 |---|---|---|---|
+| 2026-12-19 | La revisión del motor de evaluaciones encontró que ids de opción repetidos en un ítem no se detectaban (el scoring tomaba el primero). | El esquema validaba bandas y reglas de seguridad, pero no la unicidad de opciones. | El esquema ahora rechaza ids de opción duplicados por ítem. Regla: validar unicidad de ids en todo esquema de definiciones data-driven. |
 | 2026-12-19 | En el carril kiro-2 (WSL) no corrían lint ni tests del backend. | WSL solo tenía el `npm` de Windows (rutas UNC no soportadas) y no había `node_modules`; además `npm ci` dio timeout de red. | Instalar Node de Linux y usar `npm ci --fetch-timeout=120000 --fetch-retries=5`. Verificar el entorno antes de escribir código; no hacer commit sin correr lint, typecheck y tests. |
 | 2026-12-19 | Al abrir 4 agentes a la vez, `git worktree add` fallaba con "could not lock config file". | Varios procesos escribían `.git/config` al mismo tiempo. | Serializar la preparación de worktrees (flock en WSL, mutex en Windows). |
 | 2026-12-19 | La cuadrícula de paneles de Windows Terminal salía distinta cada vez. | El cambio de foco entre comandos encadenados de `wt` no se aplica a tiempo. | No depender del foco; abrir una ventana por carril. |

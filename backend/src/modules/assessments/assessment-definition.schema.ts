@@ -57,6 +57,14 @@ export const assessmentDefinitionSchema = z
     if (itemById.size !== def.items.length) {
       ctx.addIssue({ code: 'custom', message: 'Duplicate item id' });
     }
+    for (const item of def.items) {
+      if (new Set(item.options.map((o) => o.id)).size !== item.options.length) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `Item ${item.id} has duplicate option ids`,
+        });
+      }
+    }
     for (const rule of def.safetyRules) {
       const item = itemById.get(rule.itemId);
       if (!item) {

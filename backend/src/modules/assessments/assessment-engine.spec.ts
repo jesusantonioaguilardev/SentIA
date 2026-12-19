@@ -103,6 +103,23 @@ describe('assessmentDefinitionSchema', () => {
     expect(() => assessmentDefinitionSchema.parse(bad)).toThrow();
   });
 
+  it('rechaza ids de opción duplicados dentro de un ítem', () => {
+    const [first, ...rest] = synthetic.items;
+    const bad = {
+      ...synthetic,
+      items: [
+        {
+          ...first,
+          options: [...first.options, { ...first.options[0], value: 5 }],
+        },
+        ...rest,
+      ],
+    };
+    expect(() => assessmentDefinitionSchema.parse(bad)).toThrow(
+      /duplicate option ids/,
+    );
+  });
+
   it('rechaza bandas solapadas', () => {
     const bad = {
       ...synthetic,

@@ -13,14 +13,14 @@ Solo audio sintético o grabado por el equipo con su consentimiento. Nunca audio
 | `OPENAI_API_KEY` | (obligatoria) | Clave de API |
 | `ASTRA_MODEL` | `gpt-6.3-astra` | ID del modelo |
 | `ASTRA_BASE_URL` | `https://api.openai.com/v1` | Base de la API |
-| `ASTRA_TTS_MODEL`, `ASTRA_TTS_VOICE` | sin definir | Solo para `tts` (habla sintética) |
+| `ASTRA_TTS_MODEL`, `ASTRA_TTS_VOICE` | `gpt-4o-mini-tts`, `marin` | Solo para `tts` (voz sintética de prueba) |
 | `ASTRA_PRICE_IN_PER_1M`, `ASTRA_PRICE_OUT_PER_1M` | sin definir | Tarifas USD por millón de tokens, para calcular costo |
 
 ## Uso (desde esta carpeta)
 ```bash
 node run.mjs models            # confirma el ID exacto en la API en vivo
 node run.mjs synth             # crea samples/ con silencio, ruido y tono (5, 15, 30 s) + variante ruidosa
-node run.mjs tts --formats wav,mp3   # habla sintética con la TTS del proveedor (texts.json)
+node run.mjs tts --accents     # voz sintética de prueba (texts.json); --ids, --formats wav,mp3,pcm; acentos simulados
 node run.mjs run --dry-run     # lista lo que se probaría, sin llamar a la API
 node run.mjs run --reps 3 --only silence-5s  # --only filtra por nombre      # latencia, tokens, validez del JSON, "no determinable" y consistencia
 node --test lib.test.mjs               # pruebas de las utilidades
@@ -31,7 +31,8 @@ Para habla sintética (acentos, formatos mp3/m4a/webm/ogg/pcm) copia los archivo
 Responses API (`POST /v1/responses`), item `input_audio` con `audio_url` (data URL base64) y, para PCM, `format: {type:'audio/pcm', sample_rate}`. Fuente: https://developers.openai.com/api/docs/guides/audio-understanding.md. Límites: 20 min por grabación, 50 MiB inline. Precio de referencia: 1,200 tokens de entrada por minuto.
 
 ## Supuestos sin verificar
-- Los parámetros de TTS (`/audio/speech`, modelo y voz) se piden por entorno y no están verificados.
+- Los acentos de `--accents` se simulan con `instructions` y no sirven para concluir nada sobre acentos reales.
+- Las frases de `texts.json` son neutras, alegres o tristes, sin crisis. Las etiquetas esperadas son del spike, no clínicas.
 - El JSON se pide por prompt, sin `text.format`; medimos cuántas veces sale válido.
 - Sin etiqueta de verdad: la consistencia se mide como desviación estándar de `valence` entre repeticiones, no como exactitud.
 - Las señales de `synth` no son habla: solo sirven para el caso "no determinable".

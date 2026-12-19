@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 import { extname, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
-import { addNoiseToWav, costUsd, encodeWav, makeSignal, percentile, stddev, validateEmotionOutput } from './lib.mjs';
+import { expectedLabelFor, labelFromValence, addNoiseToWav, costUsd, encodeWav, makeSignal, percentile, stddev, validateEmotionOutput } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SAMPLES = join(here, 'samples');
@@ -80,41 +80,62 @@ async function cmdSynth() {
 
 
 /**
- * Habla sintética con la TTS del proveedor a partir de texts.json (frases de prueba sin datos reales).
- * Los parámetros de /audio/speech (modelo, voz, response_format) NO están verificados para este spike:
- * se piden por entorno (ASTRA_TTS_MODEL, ASTRA_TTS_VOICE) y la API responderá si son inválidos.
+ * Voz SINTÉTICA DE PRUEBA con la TTS del proveedor (`gpt-4o-mini-tts`, voz `marin`; valores de la guía oficial
+ * https://developers.openai.com/api/docs/guides/text-to-speech.md). La Speech API está marcada como deprecada
+ * (apagado 2027-01-06): solo sirve para generar audios de prueba, no es parte del producto.
+ * Los "acentos" se simulan con `instructions`: NO permiten concluir nada sobre acentos reales.
+ * PCM de TTS: 24 kHz, s16le, sin cabecera; el nombre lleva `-24k` para que `run` envíe el sample_rate correcto.
  */
-async function cmdTts() {
-  requireKey();
-  const model = process.env.ASTRA_TTS_MODEL;
-  const voice = process.env.ASTRA_TTS_VOICE;
-  if (!model || !voice) { console.error('Define ASTRA_TTS_MODEL y ASTRA_TTS_VOICE (consulta la documentación de TTS).'); process.exit(2); }
-  const texts = JSON.parse(await readFile(join(here, 'texts.json'), 'utf8'));
-  const formats = String(arg('formats', 'wav,mp3')).split(',');
-  await mkdir(SAMPLES, { recursive: true });
-  for (const [id, text] of Object.entries(texts)) {
-    for (const fmt of formats) {
-      if (flag('dry-run')) { console.log(`[dry-run] tts ${id}.${fmt}`); continue; }
-      const res = await fetch(`${cfg.baseUrl}/audio/speech`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${cfg.apiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model, voice, input: text, response_format: fmt }),
-      });
-      if (!res.ok) throw new Error(`TTS HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-      await writeFile(join(SAMPLES, `tts-${id}.${fmt}`), Buffer.from(await res.arrayBuffer()));
-    }
-  }
-  console.log('Audio TTS escrito en samples/ (ignorado por git).');
+const ACCENTS = {
+  mx: 'Habla en español con acento mexicano.',
+  rp: 'Habla en español con acento rioplatense.',
+};
+
+async function ttsOne(model, voice, text, fmt, instructions) {
+  const body = { model, voice, input: text, response_format: fmt };
+  if (instructions) body.instructions = instructions;
+  const res = await fetch(`${cfg.baseUrl}/audio/speech`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${cfg.apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`TTS HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  return Buffer.from(await res.arrayBuffer());
 }
+
+async function cmdTts() {
+  const model = process.env.ASTRA_TTS_MODEL ?? 'gpt-4o-mini-tts';
+  const voice = process.env.ASTRA_TTS_VOICE ?? 'marin';
+  const texts = JSON.parse(await readFile(join(here, 'texts.json'), 'utf8'));
+  const ids = String(arg('ids', Object.keys(texts).join(','))).split(',');
+  const formats = String(arg('formats', 'wav,mp3,pcm')).split(',');
+  const accents = flag('accents') ? Object.keys(ACCENTS) : [];
+  const jobs = [];
+  for (const id of ids) {
+    if (!texts[id]) throw new Error(`texto desconocido: ${id}`);
+    for (const fmt of formats) jobs.push({ id, fmt, accent: null });
+    for (const accent of accents) jobs.push({ id, fmt: 'wav', accent });
+  }
+  if (flag('dry-run')) { jobs.forEach((j) => console.log(`[dry-run] tts ${ttsName(j)}`)); console.log(`${jobs.length} llamadas de TTS`); return; }
+  requireKey();
+  await mkdir(SAMPLES, { recursive: true });
+  for (const j of jobs) {
+    const buf = await ttsOne(model, voice, texts[j.id].text, j.fmt, j.accent ? ACCENTS[j.accent] : undefined);
+    await writeFile(join(SAMPLES, ttsName(j)), buf);
+    console.log(`${ttsName(j)}  ${buf.length} bytes`);
+  }
+}
+const ttsName = ({ id, fmt, accent }) => `tts-${id}${accent ? `-${accent}` : ''}${fmt === 'pcm' ? '-24k' : ''}.${fmt}`;
 
 // Formato según https://developers.openai.com/api/docs/guides/audio-understanding.md (Responses API):
 // item `input_audio` con `audio_url` (data URL base64, máx. 50 MiB) y, para PCM crudo, `format`.
 const MIME = { wav: 'audio/wav', mp3: 'audio/mpeg', m4a: 'audio/mp4', webm: 'audio/webm', ogg: 'audio/ogg', pcm: 'audio/pcm' };
-const PCM_SAMPLE_RATE = 16000; // synth y tts generan PCM mono s16le a 16 kHz
+// PCM crudo mono s16le: 16 kHz por defecto (synth); un sufijo `-24k` en el nombre indica otra frecuencia (TTS: 24 kHz).
+const pcmRate = (file) => Number(/-(\d+)k\.pcm$/.exec(file)?.[1] ?? 16) * 1000;
 
-function buildRequest(audioB64, ext) {
+function buildRequest(audioB64, ext, file) {
   const audio = { type: 'input_audio', audio_url: `data:${MIME[ext]};base64,${audioB64}` };
-  if (ext === 'pcm') audio.format = { type: 'audio/pcm', sample_rate: PCM_SAMPLE_RATE };
+  if (ext === 'pcm') audio.format = { type: 'audio/pcm', sample_rate: pcmRate(file) };
   return {
     model: cfg.model,
     input: [{ role: 'user', content: [audio, { type: 'input_text', text: SPIKE_PROMPT }] }],
@@ -131,7 +152,7 @@ function outputText(json) {
 }
 
 async function runOne(file, ext) {
-  const body = buildRequest((await readFile(join(SAMPLES, file))).toString('base64'), ext);
+  const body = buildRequest((await readFile(join(SAMPLES, file))).toString('base64'), ext, file);
   const t0 = performance.now();
   const json = await api('/responses', { method: 'POST', body: JSON.stringify(body) });
   const latencyMs = performance.now() - t0;
@@ -156,6 +177,7 @@ async function cmdRun() {
     return;
   }
   requireKey();
+  const expected = JSON.parse(await readFile(join(here, 'texts.json'), 'utf8'));
   const priced = Number.isFinite(cfg.inPer1M) && Number.isFinite(cfg.outPer1M);
   const rows = [];
   let consecutiveFailures = 0;
@@ -176,6 +198,8 @@ async function cmdRun() {
       latP50Ms: percentile(lat, 50)?.toFixed(0), latP95Ms: percentile(lat, 95)?.toFixed(0),
       inTokens: ok[0]?.usage.inputTokens, notDeterminable: ok.filter((r) => r.output?.determinable === false).length,
       valenceStd: stddev(val)?.toFixed(3),
+      expected: expectedLabelFor(file, expected) ?? '-',
+      matchExpected: expectedLabelFor(file, expected) ? ok.filter((r) => r.output?.determinable && labelFromValence(r.output.valence) === expectedLabelFor(file, expected)).length : '-',
       costPerRunUsd: priced && ok[0] ? costUsd(ok[0].usage, cfg).toFixed(5) : 'n/d (definir ASTRA_PRICE_*)',
     });
     await mkdir(RESULTS, { recursive: true });

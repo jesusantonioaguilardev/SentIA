@@ -95,3 +95,17 @@ export function addNoiseToWav(wav, level = 0.05) {
   }
   return out;
 }
+
+/**
+ * Etiqueta de valencia por convención del spike (NO clínica): > 0.2 positiva, < -0.2 negativa, resto neutra.
+ */
+export function labelFromValence(v) {
+  if (typeof v !== 'number') return null;
+  return v > 0.2 ? 'positive' : v < -0.2 ? 'negative' : 'neutral';
+}
+
+/** Etiqueta esperada según el id del texto en el nombre `tts-<id>[-<acento>][-24k].<ext>`; null si no es de TTS. */
+export function expectedLabelFor(file, texts) {
+  const m = /^tts-([a-z0-9]+)/.exec(file);
+  return m && texts[m[1]] ? texts[m[1]].expected : null;
+}

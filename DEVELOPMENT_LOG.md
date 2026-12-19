@@ -9,6 +9,15 @@ Este documento registra los cambios, decisiones arquitectónicas y comandos util
 - Cliente generado `:sentia-api` (Retrofit + kotlinx.serialization) desde `backend/openapi.yaml`; `core/network` arma Retrofit/OkHttp sin logging de cuerpos. Feature `status` completo (domain → data → ViewModel → pantalla) como referencia, con tests.
 - `AuthRepository` (solo interfaz) y chat de vista previa con repositorio falso que no genera respuestas (hasta #44).
 - El código Flutter no se toca; se retira en un PR aparte cuando Kotlin compile en CI.
+## 2026-12-19 - Triaje: POST /v1/triage (issue #42)
+
+- Módulo `backend/src/modules/triage`: DTO con zod, `ConsentGuard`, salida del LLM validada con zod (`assessment`, `urgency`, `transitionMessage`); respuesta inválida, falla, expiración o límite = resultado neutro (`source: "fallback"`), nunca error.
+- Interfaz `LlmProvider` mínima dentro de `triage/llm/` (se mudará a `modules/ai`). Único proveedor: `none` (proveedor principal [PENDIENTE]); modelo, timeout, tokens y límites por config (`TRIAGE_*`).
+- Respaldo de crisis como puerto `CrisisFallback`; corre siempre y se toma el máximo. Implementación marcador (devuelve 0) hasta el léxico de #30.
+- Con urgencia ≥ 2 no se devuelve texto generado (docs/08). En prod no se llama al LLM mientras el prompt no tenga aprobación clínica.
+- Protección de arranque: con `LLM_PROVIDER` distinto de `none` y el respaldo marcador, la app no inicia (falta léxico de #30).
+- Límite por usuario en memoria (por minuto y por día); sin tabla `risk_events` aún (requiere migración).
+- `openapi.yaml` y cliente Dart regenerados.
 
 ## 2026-12-19 - Kiro, flujo multi-agente y decisión de volver a Kotlin
 

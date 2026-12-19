@@ -2,6 +2,13 @@
 
 Este documento registra los cambios, decisiones arquitectónicas y comandos utilizados en el proyecto para mantener un control total y facilitar el aprendizaje.
 
+## 2026-12-19 - App Kotlin: esqueleto (issue #40)
+
+- `app/android-kotlin/`: proyecto Gradle (Kotlin + Compose + Hilt), flavors `dev`/`staging`/`prod` con `applicationId` `com.sentia.app`, tema "Serena & Calma", `Result`/`Failure`, `AppConfig` por flavor y pantalla de estado mínima. Sin claves de proveedores.
+- Comandos (desde `app/android-kotlin/`): `./gradlew assembleDevDebug testDevDebugUnitTest`. Requiere JDK 21 y la plataforma Android 37.2.
+- Cliente generado `:sentia-api` (Retrofit + kotlinx.serialization) desde `backend/openapi.yaml`; `core/network` arma Retrofit/OkHttp sin logging de cuerpos. Feature `status` completo (domain → data → ViewModel → pantalla) como referencia, con tests.
+- `AuthRepository` (solo interfaz) y chat de vista previa con repositorio falso que no genera respuestas (hasta #44).
+- El código Flutter no se toca; se retira en un PR aparte cuando Kotlin compile en CI.
 ## 2026-12-19 - Triaje: POST /v1/triage (issue #42)
 
 - Módulo `backend/src/modules/triage`: DTO con zod, `ConsentGuard`, salida del LLM validada con zod (`assessment`, `urgency`, `transitionMessage`); respuesta inválida, falla, expiración o límite = resultado neutro (`source: "fallback"`), nunca error.

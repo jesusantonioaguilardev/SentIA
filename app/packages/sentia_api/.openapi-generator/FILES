@@ -24,6 +24,9 @@ doc/ResetPasswordDto.md
 doc/SafetyApi.md
 doc/SafetyResourceDto.md
 doc/TokenPairDto.md
+doc/TriageApi.md
+doc/TriageRequestDto.md
+doc/TriageResultDto.md
 doc/UpdateProfileDto.md
 lib/sentia_api.dart
 lib/src/api.dart
@@ -33,6 +36,7 @@ lib/src/api/consents_api.dart
 lib/src/api/health_api.dart
 lib/src/api/me_api.dart
 lib/src/api/safety_api.dart
+lib/src/api/triage_api.dart
 lib/src/auth/api_key_auth.dart
 lib/src/auth/auth.dart
 lib/src/auth/basic_auth.dart
@@ -55,5 +59,7 @@ lib/src/model/register_dto.dart
 lib/src/model/reset_password_dto.dart
 lib/src/model/safety_resource_dto.dart
 lib/src/model/token_pair_dto.dart
+lib/src/model/triage_request_dto.dart
+lib/src/model/triage_result_dto.dart
 lib/src/model/update_profile_dto.dart
 pubspec.yaml

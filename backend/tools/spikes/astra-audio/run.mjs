@@ -158,17 +158,21 @@ async function cmdRun() {
   requireKey();
   const priced = Number.isFinite(cfg.inPer1M) && Number.isFinite(cfg.outPer1M);
   const rows = [];
+  let consecutiveFailures = 0;
+  let aborted = false;
   for (const file of files) {
     const runs = [];
     for (let i = 0; i < reps; i++) {
-      try { runs.push(await runOne(file, extname(file).slice(1).toLowerCase())); }
-      catch (e) { runs.push({ file, error: String(e.message ?? e) }); }
+      try { runs.push(await runOne(file, extname(file).slice(1).toLowerCase())); consecutiveFailures = 0; }
+      catch (e) { runs.push({ file, error: String(e.message ?? e) }); consecutiveFailures++; }
+      // Tope de gasto: detener si fallan dos llamadas seguidas (cualquier archivo).
+      if (consecutiveFailures >= 2) { aborted = true; break; }
     }
     const ok = runs.filter((r) => !r.error);
     const lat = ok.map((r) => r.latencyMs);
     const val = ok.filter((r) => r.output?.valence != null).map((r) => r.output.valence);
     rows.push({
-      file, runs: reps, errors: runs.length - ok.length, schemaValid: ok.filter((r) => r.valid).length,
+      file, runs: runs.length, errors: runs.length - ok.length, schemaValid: ok.filter((r) => r.valid).length,
       latP50Ms: percentile(lat, 50)?.toFixed(0), latP95Ms: percentile(lat, 95)?.toFixed(0),
       inTokens: ok[0]?.usage.inputTokens, notDeterminable: ok.filter((r) => r.output?.determinable === false).length,
       valenceStd: stddev(val)?.toFixed(3),
@@ -176,8 +180,10 @@ async function cmdRun() {
     });
     await mkdir(RESULTS, { recursive: true });
     await writeFile(join(RESULTS, `${file}.json`), JSON.stringify({ model: cfg.model, runs }, null, 2));
+    if (aborted) break;
   }
   console.table(rows);
+  if (aborted) { console.error('DETENIDO: dos llamadas seguidas fallaron. Revisa results/ antes de reintentar.'); process.exit(1); }
 }
 
 const cmd = process.argv[2];

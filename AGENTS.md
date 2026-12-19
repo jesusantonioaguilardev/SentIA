@@ -23,6 +23,9 @@ Aplica a cualquier modelo (Claude, GPT, Gemini…). Guía completa: [docs/11-gui
 - Generar textos que diagnostiquen.
 - Agregar dependencias sin justificar y sin aprobación.
 
+## Si algo se sale de los lineamientos: pregunta primero
+Si lo que vas a hacer contradice estas reglas o `docs/` (zona protegida, dependencia nueva, cambio de CI o de esta configuración, alcance mayor al de la issue, algo marcado `[PENDIENTE]`), **detente y pregunta al dueño antes de hacerlo**. Una confirmación vale solo para la acción confirmada. Aplica igual a Claude, Kiro y cualquier otro agente. Configuración de Kiro: `.kiro/steering/`; flujo multi-agente: [tools/agents/](tools/agents/README.md).
+
 ## Al editar
 - Sigue la arquitectura de [docs/04](docs/04-app-flutter.md) (app) / [docs/05](docs/05-backend-nestjs.md) (backend), no patrones viejos. Referencia: `app/lib/features/status`.
 - No edites `app/packages/sentia_api/` a mano: se genera desde `backend/openapi.yaml`.

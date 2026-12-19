@@ -1,0 +1,31 @@
+# Zonas protegidas (AGENTS.md): cambios aquí requieren revisión del dueño.
+# La revisión obligatoria solo se aplica si la protección de rama la exige (ver issue de gobernanza).
+
+# Reglas para agentes y su configuración
+/AGENTS.md                      @jesusantonioaguilardev
+/CLAUDE.md                      @jesusantonioaguilardev
+/.kiro/                         @jesusantonioaguilardev
+/tools/agents/                  @jesusantonioaguilardev
+/.github/                       @jesusantonioaguilardev
+
+# Seguridad y crisis
+/app/lib/core/safety/           @jesusantonioaguilardev
+/app/lib/features/safety/       @jesusantonioaguilardev
+/backend/src/modules/safety/    @jesusantonioaguilardev
+/docs/08-seguridad-y-crisis.md  @jesusantonioaguilardev
+
+# Legal, consentimiento y borrado
+/docs/09-legal-y-cumplimiento.md @jesusantonioaguilardev
+/backend/src/modules/consent/   @jesusantonioaguilardev
+/app/lib/features/onboarding/presentation/legal_texts.dart @jesusantonioaguilardev
+
+# Datos, migraciones y cifrado
+/backend/prisma/                @jesusantonioaguilardev
+
+# Autenticación y guards
+/backend/src/modules/auth/      @jesusantonioaguilardev
+/backend/src/common/guards/     @jesusantonioaguilardev
+
+# Decisiones de arquitectura
+/docs/12-decisiones-pendientes.md @jesusantonioaguilardev
+/docs/adr/                      @jesusantonioaguilardev

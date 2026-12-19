@@ -84,6 +84,7 @@ Class | Method | HTTP request | Description
 [*MeApi*](doc/MeApi.md) | [**meRemove**](doc/MeApi.md#meremove) | **DELETE** /v1/me | 
 [*MeApi*](doc/MeApi.md) | [**meUpdate**](doc/MeApi.md#meupdate) | **PATCH** /v1/me | 
 [*SafetyApi*](doc/SafetyApi.md) | [**safetyResources**](doc/SafetyApi.md#safetyresources) | **GET** /v1/safety/resources | 
+[*TriageApi*](doc/TriageApi.md) | [**triageEvaluate**](doc/TriageApi.md#triageevaluate) | **POST** /v1/triage | 
 
 
 ## Documentation For Models
@@ -104,6 +105,8 @@ Class | Method | HTTP request | Description
  - [ResetPasswordDto](doc/ResetPasswordDto.md)
  - [SafetyResourceDto](doc/SafetyResourceDto.md)
  - [TokenPairDto](doc/TokenPairDto.md)
+ - [TriageRequestDto](doc/TriageRequestDto.md)
+ - [TriageResultDto](doc/TriageResultDto.md)
  - [UpdateProfileDto](doc/UpdateProfileDto.md)
 
 

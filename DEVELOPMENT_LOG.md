@@ -2,6 +2,15 @@
 
 Este documento registra los cambios, decisiones arquitectónicas y comandos utilizados en el proyecto para mantener un control total y facilitar el aprendizaje.
 
+## 2026-12-19 - Triaje: POST /v1/triage (issue #42)
+
+- Módulo `backend/src/modules/triage`: DTO con zod, `ConsentGuard`, salida del LLM validada con zod (`assessment`, `urgency`, `transitionMessage`); respuesta inválida, falla, expiración o límite = resultado neutro (`source: "fallback"`), nunca error.
+- Interfaz `LlmProvider` mínima dentro de `triage/llm/` (se mudará a `modules/ai`). Único proveedor: `none` (proveedor principal [PENDIENTE]); modelo, timeout, tokens y límites por config (`TRIAGE_*`).
+- Respaldo de crisis como puerto `CrisisFallback`; corre siempre y se toma el máximo. Implementación marcador (devuelve 0) hasta el léxico de #30.
+- Con urgencia ≥ 2 no se devuelve texto generado (docs/08). En prod no se llama al LLM mientras el prompt no tenga aprobación clínica.
+- Límite por usuario en memoria (por minuto y por día); sin tabla `risk_events` aún (requiere migración).
+- `openapi.yaml` y cliente Dart regenerados.
+
 ## 2026-12-19 - Kiro, flujo multi-agente y decisión de volver a Kotlin
 
 - Decisión del dueño: la app móvil vuelve a **Kotlin + Jetpack Compose** (ADR-0009, propuesto); el backend sigue en NestJS.

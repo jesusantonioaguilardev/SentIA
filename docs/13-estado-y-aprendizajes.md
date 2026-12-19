@@ -13,12 +13,13 @@ Documento vivo. **Todo agente (y toda persona) que haga un commit o push con cam
 - **App móvil:** decisión del dueño de volver a **Kotlin + Compose** (ADR-0009, propuesto; la issue de migración está abierta). El código Flutter sigue en `app/` hasta que Kotlin compile en CI.
 - **Backend:** NestJS + Prisma + PostgreSQL. Pendientes principales: triaje, chat, voz en tiempo real y motor de evaluaciones (issues abiertas en GitHub).
 - **Audio y emociones con GPT-6.3 Astra:** solo investigación. Hay una issue de decisión y un spike; nada de captura de voz hasta cerrar decisión, consentimiento y validación legal/clínica.
-- **Spike #52 (Astra audio):** script en `backend/tools/spikes/astra-audio/` (Node sin dependencias, audio sintético). Usa la Responses API con `input_audio` (según la documentación oficial). Escrito pero **sin ejecutar**: falta Node en WSL (`apt` pide contraseña de sudo) y una clave de API del spike.
+- **Spike #52 (Astra audio):** script en `backend/tools/spikes/astra-audio/` (Node sin dependencias, audio sintético). Usa la Responses API con `input_audio` (según la documentación oficial). Verificado sin red: 9 pruebas de utilidades, `--dry-run`, lint y typecheck del backend. **Sin llamadas reales**: falta la clave de API del spike.
 - **Agentes:** flujo de 4 carriles (2 Claude en Windows, 2 Kiro en WSL) en `tools/agents/`.
 
 ## Aprendizajes
 | Fecha | Qué pasó | Causa | Resolución / regla |
 |---|---|---|---|
+| 2026-12-19 | `node --test .` falló con "Could not find '.'". | Node 22 no acepta un directorio como argumento de `--test`. | Pasar el archivo (`node --test lib.test.mjs`). |
 | 2026-12-19 | Supuse que el audio de Astra entraba por Chat Completions (`input_audio`). | Escribí el formato de memoria, sin leer la documentación. | El audio entra por la Responses API (`POST /v1/responses`, `input_audio` con `audio_url` o `file_id`). Leer la documentación oficial del modelo antes de escribir el cliente. |
 | 2026-12-19 | El spike #52 se escribió sin poder ejecutarlo (ni pruebas ni API). | El entorno WSL del carril no tiene Node instalado y no hay clave de API ni formato de audio verificado. | Marcar como no verificado el código no ejecutado y el formato de petición supuesto; instalar Node >= 22 (con aprobación) y confirmar el formato en la documentación antes de interpretar resultados. |
 | 2026-12-19 | Al abrir 4 agentes a la vez, `git worktree add` fallaba con "could not lock config file". | Varios procesos escribían `.git/config` al mismo tiempo. | Serializar la preparación de worktrees (flock en WSL, mutex en Windows). |

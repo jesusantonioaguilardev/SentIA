@@ -23,7 +23,7 @@ node run.mjs synth             # crea samples/ con silencio, ruido y tono (5, 15
 node run.mjs tts --formats wav,mp3   # habla sintética con la TTS del proveedor (texts.json)
 node run.mjs run --dry-run     # lista lo que se probaría, sin llamar a la API
 node run.mjs run --reps 3      # latencia, tokens, validez del JSON, "no determinable" y consistencia
-node --test .                  # pruebas de las utilidades
+node --test lib.test.mjs               # pruebas de las utilidades
 ```
 Para habla sintética (acentos, formatos mp3/m4a/webm/ogg/pcm) copia los archivos a `samples/`. `samples/` y `results/` están en `.gitignore`.
 

@@ -23,12 +23,16 @@ Aplica a cualquier modelo (Claude, GPT, Gemini…). Guía completa: [docs/11-gui
 - Generar textos que diagnostiquen.
 - Agregar dependencias sin justificar y sin aprobación.
 
+## Si algo se sale de los lineamientos: pregunta primero
+Si lo que vas a hacer contradice estas reglas o `docs/` (zona protegida, dependencia nueva, cambio de CI o de esta configuración, alcance mayor al de la issue, algo marcado `[PENDIENTE]`), **detente y pregunta al dueño antes de hacerlo**. Una confirmación vale solo para la acción confirmada. Aplica igual a Claude, Kiro y cualquier otro agente. Configuración de Kiro: `.kiro/steering/`; flujo multi-agente: [tools/agents/](tools/agents/README.md).
+
 ## Al editar
 - Sigue la arquitectura de [docs/04](docs/04-app-flutter.md) (app) / [docs/05](docs/05-backend-nestjs.md) (backend), no patrones viejos. Referencia: `app/lib/features/status`.
 - No edites `app/packages/sentia_api/` a mano: se genera desde `backend/openapi.yaml`.
 - Cambios mínimos; strings de UI en ARB; `TODO(clinico|legal|etapa-N)`.
 
 ## Al terminar
+- **Cada commit o push con cambios de fondo actualiza [docs/13-estado-y-aprendizajes.md](docs/13-estado-y-aprendizajes.md)** (estado actual y una fila de aprendizaje por cada error o sorpresa), en el mismo commit. Sin secretos ni datos de pacientes.
 - App (`app/`): `fvm flutter analyze` (0 issues) + `fvm flutter test` (tras `fvm dart run build_runner build --delete-conflicting-outputs` si tocaste código generado).
 - Backend (`backend/`): `npm run lint:check`, `npm run typecheck`, `npm test`, `npm run test:e2e`. Si cambió la API: `npm run contract`.
 - Definition of Done: [docs/10](docs/10-calidad-y-pruebas.md).

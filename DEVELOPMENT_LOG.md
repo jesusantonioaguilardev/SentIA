@@ -2,6 +2,14 @@
 
 Este documento registra los cambios, decisiones arquitectónicas y comandos utilizados en el proyecto para mantener un control total y facilitar el aprendizaje.
 
+## 2026-12-19 - Kiro, flujo multi-agente y decisión de volver a Kotlin
+
+- Decisión del dueño: la app móvil vuelve a **Kotlin + Jetpack Compose** (ADR-0009, propuesto); el backend sigue en NestJS.
+- Soporte para Kiro: `.kiro/steering/` (producto, tecnología, estructura y guardrails siempre activos; guías por tipo de archivo) y regla de "preguntar primero" en `AGENTS.md`.
+- `tools/agents/`: lanzador de 4 terminales (2 Claude en Windows, 2 Kiro en WSL), cada una en su worktree y su issue.
+- Gobernanza: plantilla de PR y `CODEOWNERS` para las zonas protegidas.
+- Issues nuevas: UI (diseño, responsive, fluidez, accesibilidad), audio y emociones con GPT-6.3 Astra (decisión, spike, backend, consentimiento, validación) y migración a Kotlin.
+
 ## 2026-10-25 - Repo en GitHub y CI en verde
 
 - Remoto `origin` = github.com/jesusantonioaguilardev/SentIA. Su scaffold anterior (3 commits de agosto) se integró con merge `-s ours`: se conserva el historial, se descarta el contenido. Eliminado `android_old/`.

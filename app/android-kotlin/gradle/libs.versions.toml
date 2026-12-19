@@ -1,4 +1,5 @@
 [versions]
+# Kotlin 2.5.0 aún no: Hilt 2.61 solo lee metadata hasta 2.4 (ver docs/13).
 agp = "9.5.3"
 kotlin = "2.4.21"
 ksp = "2.3.16"
@@ -43,6 +44,7 @@ junit = { group = "junit", name = "junit", version.ref = "junit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

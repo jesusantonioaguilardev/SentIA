@@ -22,3 +22,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "SentIA"
 include(":app")
+// Cliente generado desde backend/openapi.yaml; no editar a mano.
+include(":sentia-api")

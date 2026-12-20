@@ -14,6 +14,7 @@ Este documento registra los cambios, decisiones arquitectónicas y comandos util
 - Comandos (desde `app/android-kotlin/`): `./gradlew assembleDevDebug testDevDebugUnitTest`. Requiere JDK 21 y la plataforma Android 37.2.
 - Cliente generado `:sentia-api` (Retrofit + kotlinx.serialization) desde `backend/openapi.yaml`; `core/network` arma Retrofit/OkHttp sin logging de cuerpos. Feature `status` completo (domain → data → ViewModel → pantalla) como referencia, con tests.
 - `AuthRepository` (solo interfaz) y chat de vista previa con repositorio falso que no genera respuestas (hasta #44).
+- Fuente Plus Jakarta Sans empaquetada con su licencia OFL (sin dependencia nueva). Verificado a ojo en emulador (API 36.1): estado, error de red y chat de vista previa.
 - El código Flutter no se toca; se retira en un PR aparte cuando Kotlin compile en CI.
 ## 2026-12-19 - Triaje: POST /v1/triage (issue #42)
 

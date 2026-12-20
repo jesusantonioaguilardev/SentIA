@@ -9,7 +9,7 @@ import 'package:sentia_api/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **email** | **String** |  | 
-**birthYear** | **num** |  | 
+**birthYear** | **int** |  | 
 **displayName** | **String** |  | [optional] 
 **timezone** | **String** |  | 
 **emergencyContact** | [**EmergencyContactDto**](EmergencyContactDto.md) |  | [optional] 

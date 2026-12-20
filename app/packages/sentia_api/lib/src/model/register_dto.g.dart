@@ -11,7 +11,7 @@ abstract class _$RegisterDtoCWProxy {
 
   RegisterDto password(String password);
 
-  RegisterDto birthYear(num birthYear);
+  RegisterDto birthYear(int birthYear);
 
   RegisterDto ageConfirmed(bool ageConfirmed);
 
@@ -24,7 +24,7 @@ abstract class _$RegisterDtoCWProxy {
   RegisterDto call({
     String email,
     String password,
-    num birthYear,
+    int birthYear,
     bool ageConfirmed,
   });
 }
@@ -42,7 +42,7 @@ class _$RegisterDtoCWProxyImpl implements _$RegisterDtoCWProxy {
   RegisterDto password(String password) => this(password: password);
 
   @override
-  RegisterDto birthYear(num birthYear) => this(birthYear: birthYear);
+  RegisterDto birthYear(int birthYear) => this(birthYear: birthYear);
 
   @override
   RegisterDto ageConfirmed(bool ageConfirmed) =>
@@ -73,7 +73,7 @@ class _$RegisterDtoCWProxyImpl implements _$RegisterDtoCWProxy {
       birthYear: birthYear == const $CopyWithPlaceholder()
           ? _value.birthYear
           // ignore: cast_nullable_to_non_nullable
-          : birthYear as num,
+          : birthYear as int,
       ageConfirmed: ageConfirmed == const $CopyWithPlaceholder()
           ? _value.ageConfirmed
           // ignore: cast_nullable_to_non_nullable
@@ -101,7 +101,7 @@ RegisterDto _$RegisterDtoFromJson(Map<String, dynamic> json) =>
       final val = RegisterDto(
         email: $checkedConvert('email', (v) => v as String),
         password: $checkedConvert('password', (v) => v as String),
-        birthYear: $checkedConvert('birthYear', (v) => v as num),
+        birthYear: $checkedConvert('birthYear', (v) => (v as num).toInt()),
         ageConfirmed: $checkedConvert('ageConfirmed', (v) => v as bool),
       );
       return val;

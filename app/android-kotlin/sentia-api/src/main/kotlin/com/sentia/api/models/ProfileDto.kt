@@ -47,7 +47,7 @@ data class ProfileDto (
     val email: kotlin.String,
 
     @SerialName(value = "birthYear")
-    val birthYear: kotlin.Double,
+    val birthYear: kotlin.Int,
 
     @SerialName(value = "timezone")
     val timezone: kotlin.String,

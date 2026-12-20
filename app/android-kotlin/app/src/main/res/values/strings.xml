@@ -27,6 +27,10 @@
     <string name="catalog_section_chat">Chat</string>
     <string name="catalog_section_chips">Chips</string>
     <string name="catalog_section_progress">Progreso</string>
+    <string name="catalog_section_layout">Ventana y paneles</string>
+    <string name="catalog_window_class">Ancho %1$s · alto %2$s</string>
+    <string name="catalog_list_pane">Panel de lista</string>
+    <string name="catalog_detail_pane">Panel de detalle (lado a lado solo en Expanded)</string>
     <string name="catalog_button_primary">Acción principal</string>
     <string name="catalog_button_secondary">Acción secundaria</string>
     <string name="catalog_button_ghost">Acción discreta</string>

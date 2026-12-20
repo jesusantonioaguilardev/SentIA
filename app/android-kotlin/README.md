@@ -29,6 +29,9 @@ Dependencias `presentation → domain ← data`; `domain` sin Android ni Retrofi
 ## Sistema de diseño
 Tokens en `app/theme/` (`Tokens.kt`: espaciado, rellenos, radios, formas, bordes, elevación, tamaños; `Color.kt` y `SentiaColors.kt`; `Type.kt`). Las pantallas usan los componentes de `shared/components/` y nunca escriben colores, tamaños ni fuentes a mano. Rojo (`colorScheme.error`) solo para crisis y errores. El modo oscuro es derivado y está **por validar** (ADR-0008); `ThemeContrastTest` comprueba contraste AA en ambos temas. Para revisar los componentes, abre las previews de `ComponentCatalog.kt` en Android Studio.
 
+## Responsive
+`shared/layout/`: `currentWindowSize` da la clase de ancho y alto (Compact < 600 dp, Medium < 840 dp, Expanded; límites en `Breakpoints`), el margen, la separación y las columnas de tarjetas. `ProvideWindowSize` va una vez en la raíz (y en las previews). Para pantallas: `ConstrainedContent` (columna centrada con ancho máximo legible), `ResponsiveGrid`, `ListDetailLayout` y `ResponsiveLayout`. Nada de alturas fijas: el contenido crece con el texto del sistema. El catálogo tiene previews en los tamaños de docs/04, plegable y texto ×2.
+
 ## Cliente de la API
 Tras cambiar `backend/openapi.yaml`, desde `backend/`:
 ```bash

@@ -4,4 +4,7 @@ package com.sentia.app.core.routing
 object Routes {
     const val STATUS = "status"
     const val CHAT = "chat"
+
+    /** Ayuda inmediata: accesible siempre, sin sesión ni conexión (docs/08). */
+    const val HELP = "help"
 }

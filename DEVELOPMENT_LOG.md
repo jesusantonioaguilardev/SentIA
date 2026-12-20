@@ -2,6 +2,11 @@
 
 Este documento registra los cambios, decisiones arquitectónicas y comandos utilizados en el proyecto para mantener un control total y facilitar el aprendizaje.
 
+## 2026-12-19 - App Kotlin: ayuda inmediata en el chat (issue #40, zona protegida confirmada)
+
+- `features/safety` en Kotlin: `ApiSafetyRepository` (solo `GET /v1/safety/resources`, copia local de la última respuesta del servidor), `HelpViewModel` y `HelpScreen` (llamar abre el marcador; enlace a la fuente oficial; marca de validación clínica fuera de prod).
+- `CrisisHelpButton` (shared) en la barra del chat; ruta `help`. Textos [VALIDAR-CLÍNICO] en `strings.xml`.
+- Verificado: 31 tests, lint, release con R8 y emulador (con servidor ficticio, con copia guardada y sin nada).
 ## 2026-12-19 - App Kotlin: layout responsive (issue #47)
 
 - `shared/layout/WindowSize.kt`: clases de tamaño de ventana (Compact/Medium/Expanded en ancho y alto) con límites en `Breakpoints` del tema, margen, separación y columnas por clase; `ProvideWindowSize` en `SentiaApp`. Sin dependencias nuevas.

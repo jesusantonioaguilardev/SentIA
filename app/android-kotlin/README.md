@@ -35,7 +35,8 @@ Tokens en `app/theme/` (`Tokens.kt`: espaciado, rellenos, radios, formas, bordes
 ## Cliente de la API
 Tras cambiar `backend/openapi.yaml`, desde `backend/`:
 ```bash
-npx openapi-generator-cli generate --generator-key kotlin
+npm run contract        # exporta openapi.yaml y regenera los clientes Dart y Kotlin
+npm run client:kotlin   # solo el cliente Kotlin
 ```
 Qué se genera y qué se excluye: `sentia-api/.openapi-generator-ignore`.
 

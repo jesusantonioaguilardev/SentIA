@@ -9,6 +9,11 @@ export interface LlmRequest {
   system: string;
   /** El texto del usuario va aparte del system prompt: se trata como dato. */
   userContent: string;
+  /**
+   * Turnos previos de la sesión (solo chat). Los del usuario llegan ya
+   * delimitados como dato, igual que `userContent`.
+   */
+  history?: ReadonlyArray<{ role: 'user' | 'assistant'; content: string }>;
   maxOutputTokens: number;
   /** Pide salida JSON al proveedor (si lo soporta). */
   json: boolean;

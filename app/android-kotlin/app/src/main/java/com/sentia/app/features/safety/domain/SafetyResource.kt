@@ -10,10 +10,11 @@ import com.sentia.app.core.error.Result
 data class SafetyResource(
     val name: String,
     val description: String?,
-    /** Número marcable, sin espacios. */
+    /** Número marcable: solo dígitos, espacios, guiones y `+` ([SafetyLinks]). */
     val phone: String?,
     val hours: String?,
-    val verifiedSourceUrl: String,
+    /** Fuente oficial, solo `https://` ([SafetyLinks]); `null` si el servidor mandó otra cosa. */
+    val verifiedSourceUrl: String?,
     /** Fecha de verificación tal como la envía el servidor (ISO 8601). */
     val verifiedAt: String,
     /** Aprobado por el responsable clínico [VALIDAR-CLÍNICO]. */

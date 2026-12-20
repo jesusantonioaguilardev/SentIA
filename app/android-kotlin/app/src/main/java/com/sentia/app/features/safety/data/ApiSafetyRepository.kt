@@ -4,6 +4,7 @@ import com.sentia.api.apis.SafetyApi
 import com.sentia.api.models.SafetyResourceDto
 import com.sentia.app.core.error.Failure
 import com.sentia.app.core.error.Result
+import com.sentia.app.features.safety.domain.SafetyLinks
 import com.sentia.app.features.safety.domain.SafetyResource
 import com.sentia.app.features.safety.domain.SafetyResources
 import com.sentia.app.features.safety.domain.SafetyRepository
@@ -53,12 +54,13 @@ class ApiSafetyRepository @Inject constructor(
         null
     }
 
+    // Se filtra aquí para que valga igual con datos del servidor y de la copia guardada.
     private fun toDomain(dto: SafetyResourceDto) = SafetyResource(
         name = dto.name,
         description = dto.description,
-        phone = dto.phone,
+        phone = SafetyLinks.dialablePhoneOrNull(dto.phone),
         hours = dto.hours,
-        verifiedSourceUrl = dto.verifiedSourceUrl,
+        verifiedSourceUrl = SafetyLinks.httpsUrlOrNull(dto.verifiedSourceUrl),
         verifiedAt = dto.verifiedAt,
         clinicallyApproved = dto.clinicalApproval == SafetyResourceDto.ClinicalApproval.APPROVED,
     )

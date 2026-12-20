@@ -3,6 +3,7 @@ package com.sentia.app.features.safety.presentation
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,6 +35,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sentia.app.R
 import com.sentia.app.app.theme.Layout
 import com.sentia.app.app.theme.Spacing
+import com.sentia.app.features.safety.domain.SafetyLinks
 import com.sentia.app.features.safety.domain.SafetyResource
 import com.sentia.app.shared.components.SentiaButton
 import com.sentia.app.shared.components.SentiaButtonVariant
@@ -111,8 +113,16 @@ internal fun HelpContent(state: HelpUiState, onBack: () -> Unit, onRetry: () -> 
                             ResourceCard(
                                 resource = resource,
                                 showClinicalApproval = state.showClinicalApproval,
-                                onCall = { phone -> open(Intent(Intent.ACTION_DIAL, "tel:$phone".toUri()), dialFailed) },
-                                onOpenSource = { url -> open(Intent(Intent.ACTION_VIEW, url.toUri()), openFailed) },
+                                onCall = { phone ->
+                                    SafetyLinks.dialablePhoneOrNull(phone)?.let {
+                                        open(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", it, null)), dialFailed)
+                                    }
+                                },
+                                onOpenSource = { url ->
+                                    SafetyLinks.httpsUrlOrNull(url)?.let {
+                                        open(Intent(Intent.ACTION_VIEW, it.toUri()), openFailed)
+                                    }
+                                },
                             )
                         }
                     }
@@ -172,11 +182,13 @@ private fun ResourceCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = Spacing.sm),
             )
-            SentiaButton(
-                text = stringResource(R.string.help_open_source),
-                onClick = { onOpenSource(resource.verifiedSourceUrl) },
-                variant = SentiaButtonVariant.GHOST,
-            )
+            resource.verifiedSourceUrl?.let { url ->
+                SentiaButton(
+                    text = stringResource(R.string.help_open_source),
+                    onClick = { onOpenSource(url) },
+                    variant = SentiaButtonVariant.GHOST,
+                )
+            }
             if (showClinicalApproval && !resource.clinicallyApproved) {
                 Text(
                     text = stringResource(R.string.help_pending_clinical),
@@ -195,7 +207,7 @@ private fun Context.tryStart(intent: Intent): Boolean = try {
     false
 }
 
-/** 8009112000 → 800 911 2000 (solo para mostrar; se marca el original). */
+/** 0000000000 → 000 000 0000 (ejemplo ficticio; solo para mostrar, se marca el original). */
 internal fun formatPhone(digits: String): String =
     if (digits.length == 10) "${digits.take(3)} ${digits.substring(3, 6)} ${digits.substring(6)}" else digits
 

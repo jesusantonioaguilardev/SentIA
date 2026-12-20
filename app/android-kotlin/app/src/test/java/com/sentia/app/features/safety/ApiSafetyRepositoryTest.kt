@@ -101,6 +101,28 @@ class ApiSafetyRepositoryTest {
     }
 
     @Test
+    fun `descarta enlaces que no son https y telefonos no marcables`() = runTest {
+        val unsafe = dto.copy(verifiedSourceUrl = "javascript:alert(1)", phone = "000*000#")
+        val result = repository(MemoryCache()) { Response.success(listOf(unsafe)) }.resources()
+
+        val item = (result as Result.Ok<SafetyResources>).value.items.single()
+        assertEquals("Servicio de prueba", item.name)
+        assertNull(item.verifiedSourceUrl)
+        assertNull(item.phone)
+    }
+
+    @Test
+    fun `la copia guardada pasa por el mismo filtro`() = runTest {
+        val cache = MemoryCache()
+        repository(cache) { Response.success(listOf(dto.copy(verifiedSourceUrl = "http://example.invalid"))) }.resources()
+
+        val result = repository(cache) { throw IOException("sin red") }.resources()
+        val value = (result as Result.Ok<SafetyResources>).value
+        assertTrue(value.fromCache)
+        assertNull(value.items.single().verifiedSourceUrl)
+    }
+
+    @Test
     fun `una copia corrupta se trata como ausente`() = runTest {
         val result = repository(MemoryCache("no es json")) { throw IOException("sin red") }.resources()
         assertEquals(Result.Err(Failure.Network), result)

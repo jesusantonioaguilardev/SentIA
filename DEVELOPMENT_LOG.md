@@ -2,6 +2,12 @@
 
 Este documento registra los cambios, decisiones arquitectónicas y comandos utilizados en el proyecto para mantener un control total y facilitar el aprendizaje.
 
+## 2026-12-19 - App Kotlin: sistema de diseño "Serena & Calma" (issue #46)
+
+- Tokens completados en `app/theme/Tokens.kt` (rellenos, formas, bordes, elevación, tamaños) y formas de Material en el tema. `ThemeMode` (sistema/claro/oscuro); por defecto sigue el sistema.
+- Componentes en `shared/components/`: `SentiaButton` (principal/secundario/discreto), `SentiaTextField`, `SentiaCard` (tonos), `MessageBubble`, `SentiaChip` (con marca de selección), `SentiaTopBar`, `SentiaProgressBar`/`SentiaLoading`, `AiNotice` (recibe el texto; redacción [VALIDAR-LEGAL]). Catálogo en `ComponentCatalog.kt` (previews claro y oscuro).
+- `ThemeContrastTest`: contraste AA en ambos temas. Sin dependencias nuevas; sin cambios en pantallas existentes.
+
 ## 2026-12-19 - App Kotlin: esqueleto (issue #40)
 
 - `app/android-kotlin/`: proyecto Gradle (Kotlin + Compose + Hilt), flavors `dev`/`staging`/`prod` con `applicationId` `com.sentia.app`, tema "Serena & Calma", `Result`/`Failure`, `AppConfig` por flavor y pantalla de estado mínima. Sin claves de proveedores.

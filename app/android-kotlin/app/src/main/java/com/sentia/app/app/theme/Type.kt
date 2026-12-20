@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.sp
 import com.sentia.app.R
 
 // Escala tipográfica de docs/design/DESIGN.md (variantes móviles).
+// Es el unico lugar donde se elige la fuente: cambiarla aqui cambia toda la app.
 // Plus Jakarta Sans empaquetada (fuente variable de google/fonts, licencia OFL
 // en assets/licenses/). En Android < 8 no hay ejes variables: se usa la
 // instancia por defecto y el sistema sintetiza los pesos.

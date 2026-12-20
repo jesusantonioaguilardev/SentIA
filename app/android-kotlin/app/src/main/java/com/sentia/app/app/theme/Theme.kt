@@ -6,21 +6,33 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
+/** Preferencia de tema. La opción en Ajustes llega con esa pantalla (Etapa 1). */
+enum class ThemeMode { SYSTEM, LIGHT, DARK }
+
+/** true si el tema resuelto es oscuro. */
+fun ThemeMode.isDark(systemIsDark: Boolean): Boolean = when (this) {
+    ThemeMode.SYSTEM -> systemIsDark
+    ThemeMode.LIGHT -> false
+    ThemeMode.DARK -> true
+}
+
 /**
- * Tema "Serena & Calma" (ADR-0008). Sigue el modo del sistema; el ajuste
- * manual llega con Ajustes en la Etapa 1.
+ * Tema "Serena & Calma" (ADR-0008). Por defecto sigue el modo del sistema.
+ * El modo oscuro es derivado y está **por validar** con diseño (ADR-0008).
  */
 @Composable
 fun SentiaTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    themeMode: ThemeMode = ThemeMode.SYSTEM,
     content: @Composable () -> Unit,
 ) {
+    val dark = themeMode.isDark(isSystemInDarkTheme())
     CompositionLocalProvider(
-        LocalSentiaColors provides if (darkTheme) SentiaColors.Dark else SentiaColors.Light,
+        LocalSentiaColors provides if (dark) SentiaColors.Dark else SentiaColors.Light,
     ) {
         MaterialTheme(
-            colorScheme = if (darkTheme) DarkColors else LightColors,
+            colorScheme = if (dark) DarkColors else LightColors,
             typography = SentiaTypography,
+            shapes = SentiaShapes.material,
             content = content,
         )
     }

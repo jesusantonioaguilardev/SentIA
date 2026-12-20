@@ -16,7 +16,10 @@ data class SentiaColors(
     /** Superficies de calma / refuerzo positivo (salvia). */
     val calmContainer: Color,
     val onCalmContainer: Color,
-    /** Avisos suaves (ámbar) y señales emocionales sensibles (rosa apagado). */
+    /**
+     * Avisos suaves (ámbar) y señales emocionales sensibles (rosa apagado).
+     * Ninguno es una alarma: el rojo (`colorScheme.error`) queda solo para crisis y errores.
+     */
     val notice: Color,
     val sensitive: Color,
     /** Borde finísimo de tarjetas y sombra ambiental. */
@@ -35,6 +38,7 @@ data class SentiaColors(
             ambientShadow = Color(0x0D2C3539),
         )
 
+        /** POR VALIDAR (ADR-0008): derivado, sin diseño propio. */
         val Dark = SentiaColors(
             privacyContainer = Color(0xFF504062),
             onPrivacyContainer = Color(0xFFEFDBFF),

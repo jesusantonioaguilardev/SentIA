@@ -1,5 +1,8 @@
 package com.sentia.app.app.theme
 
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
 
 // Tokens de diseño del sistema "Serena & Calma" (docs/design/DESIGN.md).
@@ -23,12 +26,33 @@ object Spacing {
     val gutter = 16.dp
 }
 
+/** Rellenos internos de componentes (DESIGN.md §Components). */
+object Insets {
+    /** Botones: 14 × 24 dp. */
+    val buttonVertical = 14.dp
+    val buttonHorizontal = Spacing.lg
+
+    /** Chips: 8 × 16 dp. */
+    val chipVertical = Spacing.sm
+    val chipHorizontal = Spacing.md
+
+    /** Tarjetas: 20 dp. */
+    val card = Spacing.margin
+
+    /** Burbujas de chat. */
+    val bubbleVertical = Spacing.sm
+    val bubbleHorizontal = Spacing.md
+}
+
 /** Radios de esquina: lenguaje orgánico de píldoras y curvas amplias. */
 object Radii {
     val sm = 8.dp
 
-    /** Campos de texto y filas de lista. */
+    /** Campos de texto multilínea y filas de lista. */
     val base = 16.dp
+
+    /** Bloques de reflexión (campo de texto largo). */
+    val journal = 20.dp
 
     /** Tarjetas. */
     val md = 24.dp
@@ -36,6 +60,60 @@ object Radii {
     /** Tarjetas destacadas, hojas inferiores y diálogos. */
     val lg = 32.dp
     val xl = 48.dp
+}
+
+/** Formas compartidas; la píldora es la forma de todo lo interactivo. */
+object SentiaShapes {
+    val pill = CircleShape
+    val field = RoundedCornerShape(Radii.journal)
+    val card = RoundedCornerShape(Radii.md)
+    val bubble = RoundedCornerShape(Radii.md)
+    val notice = RoundedCornerShape(Radii.base)
+    val sheet = RoundedCornerShape(topStart = Radii.lg, topEnd = Radii.lg)
+
+    /** Formas de Material para los componentes que no envolvemos. */
+    internal val material = Shapes(
+        extraSmall = RoundedCornerShape(Radii.sm),
+        small = RoundedCornerShape(Radii.base),
+        medium = RoundedCornerShape(Radii.md),
+        large = RoundedCornerShape(Radii.lg),
+        extraLarge = RoundedCornerShape(Radii.xl),
+    )
+}
+
+/** Bordes finos: la profundidad viene de capas tonales, no de líneas duras. */
+object Borders {
+    val hairline = 1.dp
+
+    /** Anillo de foco de campos de texto. */
+    val focus = 1.5.dp
+}
+
+/** Niveles de profundidad (DESIGN.md §Elevation & Depth). */
+object Elevation {
+    /** Lienzo. */
+    val level0 = 0.dp
+
+    /** Tarjetas: sin sombra; superficie blanca + borde fino. */
+    val level1 = 0.dp
+
+    /** Hojas y diálogos flotantes: sombra ambiental suave. */
+    val level2 = 8.dp
+}
+
+/** Tamaños fijos de piezas de componentes. */
+object Sizes {
+    /** Contenedor de ícono en encabezados de tarjeta. */
+    val iconContainer = 40.dp
+
+    /** Marca de selección dentro de un chip. */
+    val chipCheck = 14.dp
+
+    /** Grosor de los indicadores de progreso. */
+    val progressStroke = 4.dp
+
+    /** Fracción máxima del ancho que ocupa una burbuja de chat. */
+    const val BUBBLE_MAX_WIDTH_FRACTION = 0.8f
 }
 
 /** Tamaños mínimos de accesibilidad (WCAG 2.1 AA, docs/04). */

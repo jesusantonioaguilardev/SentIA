@@ -60,7 +60,7 @@ class TokenPairDto {
   )
 
 
-  final num expiresIn;
+  final int expiresIn;
 
 
 

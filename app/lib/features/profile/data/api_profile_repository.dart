@@ -64,7 +64,7 @@ class ApiProfileRepository implements ProfileRepository {
 
   static Profile _toProfile(ProfileDto dto) => Profile(
     email: dto.email,
-    birthYear: dto.birthYear.toInt(),
+    birthYear: dto.birthYear,
     displayName: dto.displayName,
     emergencyContact: dto.emergencyContact == null
         ? null

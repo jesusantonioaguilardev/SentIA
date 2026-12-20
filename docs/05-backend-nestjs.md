@@ -58,15 +58,33 @@ GET    /v1/me/export                                            (ARCO)          
 GET    /v1/consents/current   GET /v1/me/consents   POST /v1/consents (acepta o retira una versión)   ✔
 POST   /v1/account-deletion-requests | /confirm   + páginas web /eliminar-cuenta, /restablecer-contrasena ✔
 POST   /v1/triage                            (sugiere test, urgencia y transición; nunca falla al usuario) ✔ sin proveedor LLM aún
-GET    /v1/chat/sessions           POST /v1/chat/sessions
-GET    /v1/chat/sessions/:id/messages
-POST   /v1/chat/sessions/:id/messages        (respuesta en streaming SSE)
+POST   /v1/chat                              (SSE; `sessionId` opcional)        ✔ sin proveedor LLM aún
+GET    /v1/chat/sessions   GET /v1/chat/sessions/:id/messages   [PENDIENTE: requieren persistencia cifrada]
 POST   /v1/mood/entries            GET /v1/mood/entries?from=&to=
 GET    /v1/assessments             POST /v1/assessments/:code/responses
 GET    /v1/profile/emotional
 GET    /v1/safety/resources                  (recursos de crisis por país)
 GET    /v1/health
 ```
+
+## Chat: `POST /v1/chat`
+Cuerpo: `{ "message": string (1–4000), "sessionId"?: uuid }`. Sin `sessionId` se abre una sesión nueva; su id llega en el evento `meta`. Guards: Auth y `ConsentGuard`. El historial vive en memoria, por usuario y con TTL (se pierde al reiniciar); la persistencia cifrada queda pendiente (`prisma/`).
+
+Respuesta `200` con `Content-Type: text/event-stream`. Cada evento es `event: <nombre>` y `data: <JSON>`:
+
+| Evento | Datos | Cuándo |
+|---|---|---|
+| `meta` | `{ sessionId, riskLevel }` (0–3) | Siempre primero |
+| `delta` | `{ text }` | Fragmento de la respuesta generada; solo con riesgo < 2 |
+| `crisis` | `{ level, code: "CRISIS_RESPONSE", resourcesPath }` | Riesgo entrante ≥ 2. No se llama al LLM y no hay texto generado: la app muestra su respuesta de crisis aprobada y los recursos de `resourcesPath` |
+| `replaced` | `{ code: "SAFE_REPLACEMENT" }` | La revisión de salida descartó la respuesta generada; la app muestra su mensaje seguro |
+| `done` | `{ source: "llm" \| "crisis" \| "replaced" }` | Siempre último |
+
+- La respuesta se genera completa y se revisa con SafetyGate antes de emitirse; los `delta` son fragmentos de texto ya aprobado, no tokens en vivo.
+- Los textos de crisis y de reemplazo no los genera ni los envía el backend ([08](08-seguridad-y-crisis.md)).
+- Los errores se devuelven antes de abrir el flujo, con el formato común: `VALIDATION_ERROR` (400), `CONSENT_REQUIRED` (403), `RATE_LIMITED` (429, límites por usuario por minuto y por día) y `CHAT_UNAVAILABLE` (503: sin proveedor, timeout o respuesta vacía). La crisis entrante nunca se limita ni depende del proveedor.
+- Con `LLM_PROVIDER=none` (valor por defecto) solo responde la rama de crisis; el resto da `CHAT_UNAVAILABLE`.
+- Límites y topes (mensajes por minuto y día, tokens de salida, turnos y caracteres de contexto, TTL) se configuran con las variables `CHAT_*` (`backend/.env.example`).
 
 ## Autorización
 - `RolesGuard` (`user`, `specialist`, `admin`) + `OwnershipGuard` (el recurso pertenece al usuario o a un paciente vinculado con consentimiento vigente).

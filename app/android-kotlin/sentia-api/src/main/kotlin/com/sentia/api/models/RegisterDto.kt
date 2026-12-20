@@ -47,7 +47,7 @@ data class RegisterDto (
     val password: kotlin.String,
 
     @SerialName(value = "birthYear")
-    val birthYear: kotlin.Double,
+    val birthYear: kotlin.Int,
 
     /* El usuario declara ser mayor de 18 años. */
     @SerialName(value = "ageConfirmed")

@@ -47,7 +47,7 @@ data class TokenPairDto (
 
     /* Segundos de vida del access token. */
     @SerialName(value = "expiresIn")
-    val expiresIn: kotlin.Double
+    val expiresIn: kotlin.Int
 
 ) {
 

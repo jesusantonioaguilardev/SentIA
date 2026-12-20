@@ -46,11 +46,12 @@ import com.sentia.app.app.theme.Spacing
 import com.sentia.app.core.error.messageRes
 import com.sentia.app.features.chat.domain.ChatMessage
 import com.sentia.app.features.chat.domain.MessageRole
+import com.sentia.app.shared.components.CrisisHelpButton
 
 @Composable
-fun ChatScreen(viewModel: ChatViewModel = hiltViewModel()) {
+fun ChatScreen(onHelp: () -> Unit, viewModel: ChatViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    ChatContent(state = state, onDraftChange = viewModel::onDraftChange, onSend = viewModel::send)
+    ChatContent(state = state, onDraftChange = viewModel::onDraftChange, onSend = viewModel::send, onHelp = onHelp)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -59,13 +60,14 @@ internal fun ChatContent(
     state: ChatUiState,
     onDraftChange: (String) -> Unit,
     onSend: () -> Unit,
+    onHelp: () -> Unit,
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.chat_title)) },
-                // TODO(etapa-2): botón de ayuda de crisis visible en el chat (docs/08).
-                // Zona protegida: pendiente de confirmación del dueño.
+                // Ayuda de crisis a un toque, siempre visible en el chat (docs/08).
+                actions = { CrisisHelpButton(onClick = onHelp) },
             )
         },
     ) { padding ->

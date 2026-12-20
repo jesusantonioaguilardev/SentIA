@@ -2,6 +2,12 @@
 
 Este documento registra los cambios, decisiones arquitectónicas y comandos utilizados en el proyecto para mantener un control total y facilitar el aprendizaje.
 
+## 2026-12-19 - App Kotlin: ayuda inmediata en el chat (issue #40, zona protegida confirmada)
+
+- `features/safety` en Kotlin: `ApiSafetyRepository` (solo `GET /v1/safety/resources`, copia local de la última respuesta del servidor), `HelpViewModel` y `HelpScreen` (llamar abre el marcador; enlace a la fuente oficial; marca de validación clínica fuera de prod).
+- `CrisisHelpButton` (shared) en la barra del chat; ruta `help`. Textos [VALIDAR-CLÍNICO] en `strings.xml`.
+- Verificado: 31 tests, lint, release con R8 y emulador (con servidor ficticio, con copia guardada y sin nada).
+
 ## 2026-12-19 - App Kotlin: sistema de diseño "Serena & Calma" (issue #46)
 
 - Tokens completados en `app/theme/Tokens.kt` (rellenos, formas, bordes, elevación, tamaños) y formas de Material en el tema. `ThemeMode` (sistema/claro/oscuro); por defecto sigue el sistema.

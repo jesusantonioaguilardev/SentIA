@@ -45,4 +45,24 @@
     <string name="error_network">No hay conexión. Revisa tu internet e inténtalo de nuevo.</string>
     <string name="error_server">Algo salió mal de nuestro lado. Inténtalo en unos minutos.</string>
     <string name="error_unexpected">Ocurrió un error inesperado. Inténtalo de nuevo.</string>
+
+    <!-- Ayuda inmediata (docs/08). Zona protegida. [VALIDAR-CLÍNICO]: todos los
+         textos de este bloque requieren aprobación del responsable clínico antes
+         de producción. Los nombres y números de los servicios NUNCA van aquí:
+         vienen de GET /v1/safety/resources. Textos tomados de la app Flutter
+         (app_es.arb) salvo help_unavailable, help_back, help_retry y help_open_failed. -->
+    <string name="help_crisis_button">Ayuda inmediata</string>
+    <string name="help_title">Ayuda inmediata</string>
+    <string name="help_intro">Si estás en peligro o piensas en hacerte daño, no estás solo. Llama ahora a alguno de estos servicios.</string>
+    <string name="help_call">Llamar al %1$s</string>
+    <string name="help_hours">Horario: %1$s</string>
+    <string name="help_verified">Verificado en fuente oficial el %1$s</string>
+    <string name="help_open_source">Ver fuente oficial</string>
+    <string name="help_pending_clinical">Pendiente de validación clínica (visible solo fuera de producción)</string>
+    <string name="help_offline_note">Sin conexión: mostramos la última lista guardada en tu teléfono.</string>
+    <string name="help_call_failed">No pudimos abrir el marcador. Marca el número manualmente.</string>
+    <string name="help_open_failed">No pudimos abrir la página.</string>
+    <string name="help_unavailable">No pudimos cargar los servicios de ayuda porque no hay conexión. Si tu vida o la de alguien más está en peligro, llama al número de emergencias de tu localidad.</string>
+    <string name="help_retry">Reintentar</string>
+    <string name="help_back">Volver</string>
 </resources>

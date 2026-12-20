@@ -1,5 +1,6 @@
 src/main/kotlin/com/sentia/api/apis/AccountDeletionApi.kt
 src/main/kotlin/com/sentia/api/apis/AuthApi.kt
+src/main/kotlin/com/sentia/api/apis/ChatApi.kt
 src/main/kotlin/com/sentia/api/apis/ConsentsApi.kt
 src/main/kotlin/com/sentia/api/apis/HealthApi.kt
 src/main/kotlin/com/sentia/api/apis/MeApi.kt
@@ -8,6 +9,8 @@ src/main/kotlin/com/sentia/api/apis/TriageApi.kt
 src/main/kotlin/com/sentia/api/infrastructure/CollectionFormats.kt
 src/main/kotlin/com/sentia/api/infrastructure/ResponseExt.kt
 src/main/kotlin/com/sentia/api/models/AccountDeletionRequestDto.kt
+src/main/kotlin/com/sentia/api/models/ChatEventsDoc.kt
+src/main/kotlin/com/sentia/api/models/ChatRequestDto.kt
 src/main/kotlin/com/sentia/api/models/ConfirmDeletionDto.kt
 src/main/kotlin/com/sentia/api/models/ConsentDocumentDto.kt
 src/main/kotlin/com/sentia/api/models/ConsentStatusDto.kt

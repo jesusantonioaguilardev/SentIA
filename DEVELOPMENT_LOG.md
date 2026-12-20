@@ -2,6 +2,13 @@
 
 Este documento registra los cambios, decisiones arquitectónicas y comandos utilizados en el proyecto para mantener un control total y facilitar el aprendizaje.
 
+## 2026-12-19 - App Kotlin: layout responsive (issue #47)
+
+- `shared/layout/WindowSize.kt`: clases de tamaño de ventana (Compact/Medium/Expanded en ancho y alto) con límites en `Breakpoints` del tema, margen, separación y columnas por clase; `ProvideWindowSize` en `SentiaApp`. Sin dependencias nuevas.
+- `shared/layout/ResponsiveLayouts.kt`: `ResponsiveLayout`, `ConstrainedContent`, `ResponsiveGrid`, `ListDetailLayout`.
+- Catálogo: desplazable, centrado, con sección de ventana y paneles, y previews en 9 tamaños (incluye plegable y texto ×2). `WindowSizeTest`.
+- Sin cambios en `ChatScreen` ni `StatusScreen`.
+
 ## 2026-12-19 - App Kotlin: sistema de diseño "Serena & Calma" (issue #46)
 
 - Tokens completados en `app/theme/Tokens.kt` (rellenos, formas, bordes, elevación, tamaños) y formas de Material en el tema. `ThemeMode` (sistema/claro/oscuro); por defecto sigue el sistema.

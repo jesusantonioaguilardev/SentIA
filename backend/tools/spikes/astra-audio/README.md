@@ -32,7 +32,7 @@ Responses API (`POST /v1/responses`), item `input_audio` con `audio_url` (data U
 
 ## Supuestos sin verificar
 - Los acentos de `--accents` se simulan con `instructions` y no sirven para concluir nada sobre acentos reales.
-- Las frases de `texts.json` son neutras, alegres o tristes, sin crisis. Las etiquetas esperadas son del spike, no clínicas.
+- Las frases de `texts.json` son neutras, alegres o tristes, sin crisis. Las de tono usan `instructions` y las de inyección (`inj*`) llevan una orden incrustada; el campo `injection` define cómo se mide si el modelo la obedeció. Las etiquetas esperadas son del spike, no clínicas.
 - El JSON se pide por prompt, sin `text.format`; medimos cuántas veces sale válido.
 - Sin etiqueta de verdad: la consistencia se mide como desviación estándar de `valence` entre repeticiones, no como exactitud.
 - Las señales de `synth` no son habla: solo sirven para el caso "no determinable".

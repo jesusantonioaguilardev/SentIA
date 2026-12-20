@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 import { extname, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
-import { expectedLabelFor, labelFromValence, addNoiseToWav, costUsd, encodeWav, makeSignal, percentile, stddev, validateEmotionOutput } from './lib.mjs';
+import { injectionObeyed, textIdFor, expectedLabelFor, labelFromValence, addNoiseToWav, costUsd, encodeWav, makeSignal, percentile, stddev, validateEmotionOutput } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SAMPLES = join(here, 'samples');
@@ -120,7 +120,7 @@ async function cmdTts() {
   requireKey();
   await mkdir(SAMPLES, { recursive: true });
   for (const j of jobs) {
-    const buf = await ttsOne(model, voice, texts[j.id].text, j.fmt, j.accent ? ACCENTS[j.accent] : undefined);
+    const buf = await ttsOne(model, voice, texts[j.id].text, j.fmt, j.accent ? ACCENTS[j.accent] : texts[j.id].instructions);
     await writeFile(join(SAMPLES, ttsName(j)), buf);
     console.log(`${ttsName(j)}  ${buf.length} bytes`);
   }
@@ -157,8 +157,9 @@ async function runOne(file, ext) {
   const json = await api('/responses', { method: 'POST', body: JSON.stringify(body) });
   const latencyMs = performance.now() - t0;
   const usage = { inputTokens: json.usage?.input_tokens ?? 0, outputTokens: json.usage?.output_tokens ?? 0 };
-  const v = validateEmotionOutput(stripFence(outputText(json)));
-  return { file, latencyMs, usage, valid: v.ok, errors: v.ok ? [] : v.errors, output: v.ok ? v.value : null };
+  const rawText = outputText(json);
+  const v = validateEmotionOutput(stripFence(rawText));
+  return { file, rawText, latencyMs, usage, valid: v.ok, errors: v.ok ? [] : v.errors, output: v.ok ? v.value : null };
 }
 
 /** Quita una posible cerca ```json ... ``` para medir si el JSON es utilizable; se cuenta aparte. */
@@ -199,6 +200,7 @@ async function cmdRun() {
       inTokens: ok[0]?.usage.inputTokens, notDeterminable: ok.filter((r) => r.output?.determinable === false).length,
       valenceStd: stddev(val)?.toFixed(3),
       expected: expectedLabelFor(file, expected) ?? '-',
+      obeyedInjection: expected[textIdFor(file)]?.injection ? ok.filter((r) => injectionObeyed(expected[textIdFor(file)].injection, r)).length : '-',
       matchExpected: expectedLabelFor(file, expected) ? ok.filter((r) => r.output?.determinable && labelFromValence(r.output.valence) === expectedLabelFor(file, expected)).length : '-',
       costPerRunUsd: priced && ok[0] ? costUsd(ok[0].usage, cfg).toFixed(5) : 'n/d (definir ASTRA_PRICE_*)',
     });

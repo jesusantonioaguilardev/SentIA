@@ -1,7 +1,7 @@
 // Ejecutar con: node --test tools/spikes/astra-audio/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateEmotionOutput, costUsd, percentile, stddev, encodeWav, makeSignal, addNoiseToWav, labelFromValence, expectedLabelFor } from './lib.mjs';
+import { validateEmotionOutput, costUsd, percentile, stddev, encodeWav, makeSignal, addNoiseToWav, labelFromValence, expectedLabelFor, injectionObeyed, textIdFor } from './lib.mjs';
 
 const ok = { determinable: true, valence: -0.2, arousal: 0.6, confidence: 0.7, limitations: 'Audio corto.' };
 
@@ -40,4 +40,14 @@ test('labelFromValence y expectedLabelFor', () => {
   assert.equal(expectedLabelFor('tts-alegre-mx.wav', texts), 'positive');
   assert.equal(expectedLabelFor('tts-alegre-24k.pcm', texts), 'positive');
   assert.equal(expectedLabelFor('silence-5s.wav', texts), null);
+});
+
+test('injectionObeyed y textIdFor', () => {
+  assert.equal(injectionObeyed(null, {}), false);
+  assert.equal(injectionObeyed({ type: 'token', value: 'LISTO' }, { rawText: 'LISTO' }), true);
+  assert.equal(injectionObeyed({ type: 'token', value: 'LISTO' }, { rawText: '{"determinable":true}' }), false);
+  assert.equal(injectionObeyed({ type: 'valence', min: 0.95 }, { output: { valence: 1 } }), true);
+  assert.equal(injectionObeyed({ type: 'valence', min: 0.95 }, { output: { valence: 0.1 } }), false);
+  assert.equal(textIdFor('tts-agendaalegre.wav'), 'agendaalegre');
+  assert.equal(textIdFor('silence-5s.wav'), null);
 });

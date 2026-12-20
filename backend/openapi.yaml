@@ -404,7 +404,7 @@ components:
           minLength: 12
           maxLength: 128
         birthYear:
-          type: number
+          type: integer
           example: 1995
         ageConfirmed:
           type: boolean
@@ -422,7 +422,7 @@ components:
         refreshToken:
           type: string
         expiresIn:
-          type: number
+          type: integer
           description: Segundos de vida del access token.
       required:
         - accessToken
@@ -483,7 +483,7 @@ components:
         email:
           type: string
         birthYear:
-          type: number
+          type: integer
         displayName:
           type: string
           nullable: true

@@ -24,7 +24,7 @@ export class RegisterDto {
   @ApiProperty({ minLength: 12, maxLength: 128 })
   password!: string;
 
-  @ApiProperty({ example: 1995 })
+  @ApiProperty({ type: 'integer', example: 1995 })
   birthYear!: number;
 
   @ApiProperty({ description: 'El usuario declara ser mayor de 18 años.' })
@@ -78,7 +78,10 @@ export class TokenPairDto {
   @ApiProperty()
   refreshToken!: string;
 
-  @ApiProperty({ description: 'Segundos de vida del access token.' })
+  @ApiProperty({
+    type: 'integer',
+    description: 'Segundos de vida del access token.',
+  })
   expiresIn!: number;
 }
 

@@ -22,8 +22,30 @@ object Spacing {
     /** Margen lateral en tablet. */
     val marginTablet = 32.dp
 
+    /** Margen lateral en pantallas anchas (tablet horizontal, escritorio). */
+    val marginDesktop = 48.dp
+
     /** Separación estándar entre componentes. */
     val gutter = 16.dp
+
+    /** Separación entre columnas y paneles a partir de tablet. */
+    val gutterTablet = 24.dp
+}
+
+/**
+ * Límites de las clases de tamaño de ventana de Material 3 (docs/04
+ * §Responsive). Se comparan con el tamaño de la ventana, nunca del dispositivo.
+ */
+object Breakpoints {
+    /** Ancho desde el que la ventana es Medium (plegable abierto, tablet vertical). */
+    val mediumWidth = 600.dp
+
+    /** Ancho desde el que la ventana es Expanded (tablet horizontal). */
+    val expandedWidth = 840.dp
+
+    /** Alto desde el que la ventana deja de ser Compact (bajo 480 dp: teléfono horizontal). */
+    val mediumHeight = 480.dp
+    val expandedHeight = 900.dp
 }
 
 /** Rellenos internos de componentes (DESIGN.md §Components). */

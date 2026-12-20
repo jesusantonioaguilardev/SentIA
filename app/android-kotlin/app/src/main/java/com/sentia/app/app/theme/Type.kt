@@ -2,15 +2,25 @@ package com.sentia.app.app.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.sentia.app.R
 
 // Escala tipográfica de docs/design/DESIGN.md (variantes móviles).
-// TODO(etapa-1): fuente Plus Jakarta Sans; empaquetarla o usar fuentes
-// descargables requiere aprobar el recurso/dependencia. Hoy: fuente del sistema.
-private val Family = FontFamily.Default
+// Plus Jakarta Sans empaquetada (fuente variable de google/fonts, licencia OFL
+// en assets/licenses/). En Android < 8 no hay ejes variables: se usa la
+// instancia por defecto y el sistema sintetiza los pesos.
+private fun jakarta(weight: Int) = Font(
+    resId = R.font.plus_jakarta_sans,
+    weight = FontWeight(weight),
+    variationSettings = FontVariation.Settings(FontVariation.weight(weight)),
+)
+
+private val Family = FontFamily(jakarta(400), jakarta(500), jakarta(600))
 
 private fun style(size: Int, weight: Int, lineHeight: Int, letterSpacing: Double) = TextStyle(
     fontFamily = Family,

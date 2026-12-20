@@ -61,7 +61,7 @@ class RegisterDto {
   )
 
 
-  final num birthYear;
+  final int birthYear;
 
 
 

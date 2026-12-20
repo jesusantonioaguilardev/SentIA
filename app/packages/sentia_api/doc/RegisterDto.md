@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **email** | **String** |  | 
 **password** | **String** |  | 
-**birthYear** | **num** |  | 
+**birthYear** | **int** |  | 
 **ageConfirmed** | **bool** | El usuario declara ser mayor de 18 años. | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

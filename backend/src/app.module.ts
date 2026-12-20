@@ -4,8 +4,10 @@ import { APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { JwtAuthGuard } from './common/auth/jwt-auth.guard';
 import { ZodValidationPipe } from './common/validation/zod-validation.pipe';
+import { ChatModule } from './modules/chat/chat.module';
 import { ConsentModule } from './modules/consent/consent.module';
 import { SafetyModule } from './modules/safety/safety.module';
+import { TriageModule } from './modules/triage/triage.module';
 import { WebModule } from './modules/web/web.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { LoggerModule } from 'nestjs-pino';
@@ -62,6 +64,8 @@ import { UsersModule } from './modules/users/users.module';
     UsersModule,
     ConsentModule,
     SafetyModule,
+    TriageModule,
+    ChatModule,
     WebModule,
   ],
   providers: [

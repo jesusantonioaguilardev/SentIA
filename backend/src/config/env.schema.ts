@@ -47,6 +47,31 @@ export const envSchema = z.object({
   /** En desarrollo apunta a Mailpit (docker-compose); proveedor de prod [PENDIENTE]. */
   SMTP_URL: z.string().default('smtp://localhost:1025'),
   MAIL_FROM: z.string().default('SentIA <no-reply@sentia.invalid>'),
+
+  // ─── IA: triaje (docs/07) ───
+  /** Proveedor de LLM. Solo `none` hasta decidir proveedor principal [PENDIENTE]. */
+  LLM_PROVIDER: z.enum(['none']).default('none'),
+  /** Modelo del triaje; se elige por configuración, nunca en código. */
+  TRIAGE_LLM_MODEL: z.string().default(''),
+  TRIAGE_LLM_TIMEOUT_MS: z.coerce.number().int().positive().default(8000),
+  /** Tope de tokens de salida por llamada (control de costo). */
+  TRIAGE_LLM_MAX_OUTPUT_TOKENS: z.coerce.number().int().positive().default(300),
+  /** Límites por usuario; al superarlos se responde sin LLM, nunca con error. */
+  TRIAGE_MAX_CALLS_PER_MINUTE: z.coerce.number().int().positive().default(6),
+  TRIAGE_MAX_CALLS_PER_DAY: z.coerce.number().int().positive().default(100),
+
+  // ─── IA: chat (docs/07). Usa LLM_PROVIDER; valores de costo ajustables ───
+  CHAT_LLM_MODEL: z.string().default(''),
+  CHAT_LLM_TIMEOUT_MS: z.coerce.number().int().positive().default(20000),
+  /** Tope de tokens de salida por respuesta (control de costo). */
+  CHAT_LLM_MAX_OUTPUT_TOKENS: z.coerce.number().int().positive().default(500),
+  /** Límites por usuario; al superarlos responde 429 (la crisis nunca se limita). */
+  CHAT_MAX_MESSAGES_PER_MINUTE: z.coerce.number().int().positive().default(10),
+  CHAT_MAX_MESSAGES_PER_DAY: z.coerce.number().int().positive().default(200),
+  /** Historial en memoria: turnos y caracteres que se envían como contexto. */
+  CHAT_HISTORY_MAX_MESSAGES: z.coerce.number().int().positive().default(20),
+  CHAT_HISTORY_MAX_CHARS: z.coerce.number().int().positive().default(8000),
+  CHAT_SESSION_TTL_MINUTES: z.coerce.number().int().positive().default(30),
 });
 
 export type Env = z.infer<typeof envSchema>;

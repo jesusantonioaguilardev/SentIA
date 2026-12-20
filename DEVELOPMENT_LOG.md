@@ -2,6 +2,30 @@
 
 Este documento registra los cambios, decisiones arquitectónicas y comandos utilizados en el proyecto para mantener un control total y facilitar el aprendizaje.
 
+## 2026-12-19 - App Kotlin: sistema de diseño "Serena & Calma" (issue #46)
+
+- Tokens completados en `app/theme/Tokens.kt` (rellenos, formas, bordes, elevación, tamaños) y formas de Material en el tema. `ThemeMode` (sistema/claro/oscuro); por defecto sigue el sistema.
+- Componentes en `shared/components/`: `SentiaButton` (principal/secundario/discreto), `SentiaTextField`, `SentiaCard` (tonos), `MessageBubble`, `SentiaChip` (con marca de selección), `SentiaTopBar`, `SentiaProgressBar`/`SentiaLoading`, `AiNotice` (recibe el texto; redacción [VALIDAR-LEGAL]). Catálogo en `ComponentCatalog.kt` (previews claro y oscuro).
+- `ThemeContrastTest`: contraste AA en ambos temas. Sin dependencias nuevas; sin cambios en pantallas existentes.
+
+## 2026-12-19 - App Kotlin: esqueleto (issue #40)
+
+- `app/android-kotlin/`: proyecto Gradle (Kotlin + Compose + Hilt), flavors `dev`/`staging`/`prod` con `applicationId` `com.sentia.app`, tema "Serena & Calma", `Result`/`Failure`, `AppConfig` por flavor y pantalla de estado mínima. Sin claves de proveedores.
+- Comandos (desde `app/android-kotlin/`): `./gradlew assembleDevDebug testDevDebugUnitTest`. Requiere JDK 21 y la plataforma Android 37.2.
+- Cliente generado `:sentia-api` (Retrofit + kotlinx.serialization) desde `backend/openapi.yaml`; `core/network` arma Retrofit/OkHttp sin logging de cuerpos. Feature `status` completo (domain → data → ViewModel → pantalla) como referencia, con tests.
+- `AuthRepository` (solo interfaz) y chat de vista previa con repositorio falso que no genera respuestas (hasta #44).
+- Fuente Plus Jakarta Sans empaquetada con su licencia OFL (sin dependencia nueva). Verificado a ojo en emulador (API 36.1): estado, error de red y chat de vista previa.
+- El código Flutter no se toca; se retira en un PR aparte cuando Kotlin compile en CI.
+## 2026-12-19 - Triaje: POST /v1/triage (issue #42)
+
+- Módulo `backend/src/modules/triage`: DTO con zod, `ConsentGuard`, salida del LLM validada con zod (`assessment`, `urgency`, `transitionMessage`); respuesta inválida, falla, expiración o límite = resultado neutro (`source: "fallback"`), nunca error.
+- Interfaz `LlmProvider` mínima dentro de `triage/llm/` (se mudará a `modules/ai`). Único proveedor: `none` (proveedor principal [PENDIENTE]); modelo, timeout, tokens y límites por config (`TRIAGE_*`).
+- Respaldo de crisis como puerto `CrisisFallback`; corre siempre y se toma el máximo. Implementación marcador (devuelve 0) hasta el léxico de #30.
+- Con urgencia ≥ 2 no se devuelve texto generado (docs/08). En prod no se llama al LLM mientras el prompt no tenga aprobación clínica.
+- Protección de arranque: con `LLM_PROVIDER` distinto de `none` y el respaldo marcador, la app no inicia (falta léxico de #30).
+- Límite por usuario en memoria (por minuto y por día); sin tabla `risk_events` aún (requiere migración).
+- `openapi.yaml` y cliente Dart regenerados.
+
 ## 2026-12-19 - Kiro, flujo multi-agente y decisión de volver a Kotlin
 
 - Decisión del dueño: la app móvil vuelve a **Kotlin + Jetpack Compose** (ADR-0009, propuesto); el backend sigue en NestJS.

@@ -22,11 +22,11 @@ $Conf = Join-Path $Here 'agents.conf'
 $row = $null
 foreach ($l in (Get-Content $Conf -Encoding UTF8)) {
   if ($l -match '^\s*(#|$)') { continue }
-  $f = $l.Split('|', 4)
+  $f = $l.Split('|', 5)
   if ($f[0] -eq $Lane) { $row = $f; break }
 }
 if (-not $row) { Write-Host "Carril desconocido: $Lane (revisa agents.conf)" -ForegroundColor Red; return }
-$tool = $row[1]; $issue = $row[2]; $scope = $row[3]
+$tool = $row[1]; $issue = $row[2]; $model = $row[3]; $scope = $row[4]
 if ($tool -ne 'claude') { Write-Warning "El carril $Lane es de '$tool'; esta terminal (Windows) esta pensada para Claude." }
 $branch = "agent/$Lane-$issue"
 $wt = Join-Path $WtRoot $Lane
@@ -85,7 +85,9 @@ if ($NoAgent) {
 } elseif (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
   Write-Host 'claude no esta instalado en Windows (o no esta en el PATH).' -ForegroundColor Red
 } else {
-  & claude -n "SentIA $Lane #$issue" 'Lee el archivo .agent-prompt.md de este directorio y sigue sus instrucciones al pie de la letra.'
+  $modelArgs = @()
+  if ($model) { $modelArgs = @('--model', $model) }
+  & claude @modelArgs -n "SentIA $Lane #$issue" 'Lee el archivo .agent-prompt.md de este directorio y sigue sus instrucciones al pie de la letra.'
 }
 Write-Host ''
 Write-Host "La sesion termino. Esta terminal sigue abierta en $wt"

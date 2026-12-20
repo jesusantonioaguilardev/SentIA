@@ -74,6 +74,7 @@ Class | Method | HTTP request | Description
 [*AuthApi*](doc/AuthApi.md) | [**authRefresh**](doc/AuthApi.md#authrefresh) | **POST** /v1/auth/refresh | 
 [*AuthApi*](doc/AuthApi.md) | [**authRegister**](doc/AuthApi.md#authregister) | **POST** /v1/auth/register | 
 [*AuthApi*](doc/AuthApi.md) | [**authResetPassword**](doc/AuthApi.md#authresetpassword) | **POST** /v1/auth/password/reset | 
+[*ChatApi*](doc/ChatApi.md) | [**chatSend**](doc/ChatApi.md#chatsend) | **POST** /v1/chat | 
 [*ConsentsApi*](doc/ConsentsApi.md) | [**consentCurrent**](doc/ConsentsApi.md#consentcurrent) | **GET** /v1/consents/current | 
 [*ConsentsApi*](doc/ConsentsApi.md) | [**consentMine**](doc/ConsentsApi.md#consentmine) | **GET** /v1/me/consents | 
 [*ConsentsApi*](doc/ConsentsApi.md) | [**consentRecord**](doc/ConsentsApi.md#consentrecord) | **POST** /v1/consents | 
@@ -84,11 +85,14 @@ Class | Method | HTTP request | Description
 [*MeApi*](doc/MeApi.md) | [**meRemove**](doc/MeApi.md#meremove) | **DELETE** /v1/me | 
 [*MeApi*](doc/MeApi.md) | [**meUpdate**](doc/MeApi.md#meupdate) | **PATCH** /v1/me | 
 [*SafetyApi*](doc/SafetyApi.md) | [**safetyResources**](doc/SafetyApi.md#safetyresources) | **GET** /v1/safety/resources | 
+[*TriageApi*](doc/TriageApi.md) | [**triageEvaluate**](doc/TriageApi.md#triageevaluate) | **POST** /v1/triage | 
 
 
 ## Documentation For Models
 
  - [AccountDeletionRequestDto](doc/AccountDeletionRequestDto.md)
+ - [ChatEventsDoc](doc/ChatEventsDoc.md)
+ - [ChatRequestDto](doc/ChatRequestDto.md)
  - [ConfirmDeletionDto](doc/ConfirmDeletionDto.md)
  - [ConsentDocumentDto](doc/ConsentDocumentDto.md)
  - [ConsentStatusDto](doc/ConsentStatusDto.md)
@@ -104,6 +108,8 @@ Class | Method | HTTP request | Description
  - [ResetPasswordDto](doc/ResetPasswordDto.md)
  - [SafetyResourceDto](doc/SafetyResourceDto.md)
  - [TokenPairDto](doc/TokenPairDto.md)
+ - [TriageRequestDto](doc/TriageRequestDto.md)
+ - [TriageResultDto](doc/TriageResultDto.md)
  - [UpdateProfileDto](doc/UpdateProfileDto.md)
 
 

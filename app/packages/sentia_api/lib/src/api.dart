@@ -9,10 +9,12 @@ import 'package:sentia_api/src/auth/bearer_auth.dart';
 import 'package:sentia_api/src/auth/oauth.dart';
 import 'package:sentia_api/src/api/account_deletion_api.dart';
 import 'package:sentia_api/src/api/auth_api.dart';
+import 'package:sentia_api/src/api/chat_api.dart';
 import 'package:sentia_api/src/api/consents_api.dart';
 import 'package:sentia_api/src/api/health_api.dart';
 import 'package:sentia_api/src/api/me_api.dart';
 import 'package:sentia_api/src/api/safety_api.dart';
+import 'package:sentia_api/src/api/triage_api.dart';
 
 class SentiaApi {
   static const String basePath = r'http://localhost';
@@ -117,6 +119,12 @@ class SentiaApi {
     return AuthApi(dio);
   }
 
+  /// Get ChatApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  ChatApi getChatApi() {
+    return ChatApi(dio);
+  }
+
   /// Get ConsentsApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   ConsentsApi getConsentsApi() {
@@ -139,5 +147,11 @@ class SentiaApi {
   /// by doing that all interceptors will not be executed
   SafetyApi getSafetyApi() {
     return SafetyApi(dio);
+  }
+
+  /// Get TriageApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  TriageApi getTriageApi() {
+    return TriageApi(dio);
   }
 }

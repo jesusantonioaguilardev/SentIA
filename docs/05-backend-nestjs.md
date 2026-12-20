@@ -57,6 +57,7 @@ GET    /v1/me   PATCH /v1/me   DELETE /v1/me (con contraseña)   DELETE /v1/me/e
 GET    /v1/me/export                                            (ARCO)                                ✔
 GET    /v1/consents/current   GET /v1/me/consents   POST /v1/consents (acepta o retira una versión)   ✔
 POST   /v1/account-deletion-requests | /confirm   + páginas web /eliminar-cuenta, /restablecer-contrasena ✔
+POST   /v1/triage                            (sugiere test, urgencia y transición; nunca falla al usuario) ✔ sin proveedor LLM aún
 GET    /v1/chat/sessions           POST /v1/chat/sessions
 GET    /v1/chat/sessions/:id/messages
 POST   /v1/chat/sessions/:id/messages        (respuesta en streaming SSE)

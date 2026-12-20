@@ -310,6 +310,48 @@ paths:
                   $ref: '#/components/schemas/SafetyResourceDto'
       tags:
         - safety
+  /v1/triage:
+    post:
+      operationId: triageEvaluate
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TriageRequestDto'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TriageResultDto'
+      security:
+        - bearer: []
+      tags:
+        - triage
+  /v1/chat:
+    post:
+      operationId: chatSend
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequestDto'
+      responses:
+        '200':
+          description: Flujo SSE de eventos.
+          content:
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/ChatEventsDoc'
+      security:
+        - bearer: []
+      tags:
+        - chat
 info:
   title: SentIA API
   description: API del backend de SentIA. Ver docs/05-backend-nestjs.md.
@@ -595,3 +637,68 @@ components:
         - verifiedSourceUrl
         - verifiedAt
         - clinicalApproval
+    TriageRequestDto:
+      type: object
+      properties:
+        message:
+          type: string
+          description: Texto de la persona usuaria. No se guarda ni se registra.
+          maxLength: 4000
+      required:
+        - message
+    TriageResultDto:
+      type: object
+      properties:
+        assessment:
+          type: string
+          enum:
+            - ASQ
+            - HAM_A
+            - TOP_8
+          nullable: true
+          description: Cuestionario sugerido; la persona siempre decide si lo hace.
+        urgency:
+          type: integer
+          minimum: 0
+          maximum: 3
+          description: Nivel de riesgo de docs/08. Con 2 o más la app muestra el protocolo de crisis.
+        transitionMessage:
+          type: string
+          nullable: true
+          description: Mensaje breve de transición. Siempre null con urgencia ≥ 2 (la respuesta de crisis no se genera).
+        source:
+          type: string
+          enum:
+            - llm
+            - fallback
+          description: fallback = no se usó el LLM (falla, expiración, límite o respuesta inválida).
+      required:
+        - urgency
+        - source
+    ChatRequestDto:
+      type: object
+      properties:
+        sessionId:
+          type: string
+          format: uuid
+          description: Sesión a continuar. Sin él se abre una nueva; el id llega en el evento `meta`.
+        message:
+          type: string
+          maxLength: 4000
+          description: Texto de la persona usuaria. No se registra en logs.
+      required:
+        - message
+    ChatEventsDoc:
+      type: object
+      properties:
+        stream:
+          type: string
+          description: |-
+            Flujo `text/event-stream`. Cada evento: `event: <nombre>` y `data: <JSON>`.
+            `meta` {sessionId, riskLevel 0-3}: siempre primero.
+            `delta` {text}: fragmento de la respuesta generada (solo con riesgo < 2).
+            `crisis` {level, code, resourcesPath}: con riesgo >= 2; sin texto generado, la app muestra su respuesta de crisis aprobada y los recursos.
+            `replaced` {code}: la respuesta generada se descartó por la revisión de salida; la app muestra su mensaje seguro.
+            `done` {source: llm | crisis | replaced}: siempre último.
+      required:
+        - stream

@@ -1,5 +1,7 @@
 # 04 · App Flutter
 
+> **En transición (ADR-0009):** la app pasa a Kotlin + Compose en `app/android-kotlin/` ([README](../app/android-kotlin/README.md)). Este documento describe la app Flutter y se reescribirá para Kotlin; las reglas de responsive, accesibilidad, diseño, estado/errores y seguridad en el cliente siguen vigentes.
+
 ## Stack
 | Necesidad | Paquete | Nota |
 |---|---|---|

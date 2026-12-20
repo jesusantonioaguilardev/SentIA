@@ -1,0 +1,24 @@
+# Cliente Kotlin generado desde backend/openapi.yaml (generador "kotlin" en
+# backend/openapitools.json). No editar a mano el código generado.
+#
+# Solo se generan las interfaces Retrofit, los modelos y los adaptadores de
+# serialización. Se excluye:
+# - Archivos de build: el módulo usa su propio build.gradle.kts con el catálogo
+#   de versiones de app/android-kotlin.
+# - ApiClient y auth/: requieren dependencias no aprobadas (logging-interceptor,
+#   converter-scalars) y el logging HTTP podría filtrar datos sensibles. La app
+#   arma Retrofit/OkHttp en core/network.
+# - Serializer y adaptadores de infrastructure/: usan java.time (requiere
+#   API 26 o desugaring) y la app configura su propio Json en core/network.
+#   Solo se conservan CollectionFormats y ResponseExt, que usan las APIs.
+# - Tests y docs de plantilla.
+build.gradle
+settings.gradle
+proguard-rules.pro
+README.md
+docs/**
+src/test/**
+src/main/kotlin/com/sentia/api/infrastructure/ApiClient.kt
+src/main/kotlin/com/sentia/api/auth/**
+src/main/kotlin/com/sentia/api/infrastructure/*Adapter.kt
+src/main/kotlin/com/sentia/api/infrastructure/Serializer.kt

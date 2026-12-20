@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_name se define por flavor en app/build.gradle.kts. -->
+
+    <string name="status_title">Hola, soy SentIA</string>
+    <string name="status_subtitle">Estado de la conexión con el servidor</string>
+    <string name="status_environment">Entorno: %1$s</string>
+    <string name="status_server_ok">Servidor disponible</string>
+    <string name="status_server_degraded">El servidor responde, pero la base de datos no está disponible</string>
+    <string name="status_checking">Comprobando conexión…</string>
+    <string name="status_retry">Reintentar</string>
+    <string name="status_open_chat">Abrir el chat (vista previa)</string>
+
+    <string name="chat_title">Chat</string>
+    <string name="chat_preview_banner">Vista previa: el asistente todavía no está conectado y no responderá. Lo que escribas no se envía ni se guarda.</string>
+    <string name="chat_empty">Escribe un mensaje para empezar.</string>
+    <string name="chat_input_hint">Cuéntame, te escucho…</string>
+    <string name="chat_send">Enviar</string>
+    <string name="chat_author_user">Tú</string>
+    <string name="chat_author_assistant">Asistente de IA</string>
+
+    <!-- Textos de muestra del catálogo de componentes (solo previews). -->
+    <string name="catalog_title">Catálogo de componentes</string>
+    <string name="catalog_section_buttons">Botones</string>
+    <string name="catalog_section_fields">Campos de texto</string>
+    <string name="catalog_section_cards">Tarjetas</string>
+    <string name="catalog_section_chat">Chat</string>
+    <string name="catalog_section_chips">Chips</string>
+    <string name="catalog_section_progress">Progreso</string>
+    <string name="catalog_button_primary">Acción principal</string>
+    <string name="catalog_button_secondary">Acción secundaria</string>
+    <string name="catalog_button_ghost">Acción discreta</string>
+    <string name="catalog_field_placeholder">Texto de ayuda</string>
+    <string name="catalog_field_value">Texto de ejemplo</string>
+    <string name="catalog_field_error">Mensaje de error de ejemplo</string>
+    <string name="catalog_card_title">Título de tarjeta</string>
+    <string name="catalog_card_body">Contenido de ejemplo de la tarjeta.</string>
+    <string name="catalog_bubble_user">Mensaje de ejemplo de la persona.</string>
+    <string name="catalog_bubble_assistant">Mensaje de ejemplo del asistente.</string>
+    <string name="catalog_ai_notice">Texto de ejemplo del aviso de IA (redacción pendiente de revisión legal).</string>
+    <string name="catalog_chip_calm">Calma</string>
+    <string name="catalog_chip_mindful">Reflexión</string>
+    <string name="catalog_chip_unselected">Sin elegir</string>
+
+    <string name="error_network">No hay conexión. Revisa tu internet e inténtalo de nuevo.</string>
+    <string name="error_server">Algo salió mal de nuestro lado. Inténtalo en unos minutos.</string>
+    <string name="error_unexpected">Ocurrió un error inesperado. Inténtalo de nuevo.</string>
+</resources>

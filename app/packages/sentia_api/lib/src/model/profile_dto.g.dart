@@ -9,7 +9,7 @@ part of 'profile_dto.dart';
 abstract class _$ProfileDtoCWProxy {
   ProfileDto email(String email);
 
-  ProfileDto birthYear(num birthYear);
+  ProfileDto birthYear(int birthYear);
 
   ProfileDto displayName(String? displayName);
 
@@ -27,7 +27,7 @@ abstract class _$ProfileDtoCWProxy {
   /// ````
   ProfileDto call({
     String email,
-    num birthYear,
+    int birthYear,
     String? displayName,
     String timezone,
     EmergencyContactDto? emergencyContact,
@@ -45,7 +45,7 @@ class _$ProfileDtoCWProxyImpl implements _$ProfileDtoCWProxy {
   ProfileDto email(String email) => this(email: email);
 
   @override
-  ProfileDto birthYear(num birthYear) => this(birthYear: birthYear);
+  ProfileDto birthYear(int birthYear) => this(birthYear: birthYear);
 
   @override
   ProfileDto displayName(String? displayName) => this(displayName: displayName);
@@ -83,7 +83,7 @@ class _$ProfileDtoCWProxyImpl implements _$ProfileDtoCWProxy {
       birthYear: birthYear == const $CopyWithPlaceholder()
           ? _value.birthYear
           // ignore: cast_nullable_to_non_nullable
-          : birthYear as num,
+          : birthYear as int,
       displayName: displayName == const $CopyWithPlaceholder()
           ? _value.displayName
           // ignore: cast_nullable_to_non_nullable
@@ -122,7 +122,7 @@ ProfileDto _$ProfileDtoFromJson(Map<String, dynamic> json) =>
       );
       final val = ProfileDto(
         email: $checkedConvert('email', (v) => v as String),
-        birthYear: $checkedConvert('birthYear', (v) => v as num),
+        birthYear: $checkedConvert('birthYear', (v) => (v as num).toInt()),
         displayName: $checkedConvert('displayName', (v) => v as String?),
         timezone: $checkedConvert('timezone', (v) => v as String),
         emergencyContact: $checkedConvert(

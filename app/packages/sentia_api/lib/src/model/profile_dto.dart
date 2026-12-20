@@ -54,7 +54,7 @@ class ProfileDto {
   )
 
 
-  final num birthYear;
+  final int birthYear;
 
 
 

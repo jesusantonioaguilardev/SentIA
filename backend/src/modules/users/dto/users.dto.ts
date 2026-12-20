@@ -22,7 +22,7 @@ export class ProfileDto {
   @ApiProperty()
   email!: string;
 
-  @ApiProperty()
+  @ApiProperty({ type: 'integer' })
   birthYear!: number;
 
   @ApiPropertyOptional({ nullable: true, type: String })

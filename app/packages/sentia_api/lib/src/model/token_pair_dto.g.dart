@@ -11,7 +11,7 @@ abstract class _$TokenPairDtoCWProxy {
 
   TokenPairDto refreshToken(String refreshToken);
 
-  TokenPairDto expiresIn(num expiresIn);
+  TokenPairDto expiresIn(int expiresIn);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TokenPairDto(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -19,7 +19,7 @@ abstract class _$TokenPairDtoCWProxy {
   /// ```dart
   /// TokenPairDto(...).copyWith(id: 12, name: "My name")
   /// ````
-  TokenPairDto call({String accessToken, String refreshToken, num expiresIn});
+  TokenPairDto call({String accessToken, String refreshToken, int expiresIn});
 }
 
 /// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfTokenPairDto.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfTokenPairDto.copyWith.fieldName(...)`
@@ -37,7 +37,7 @@ class _$TokenPairDtoCWProxyImpl implements _$TokenPairDtoCWProxy {
       this(refreshToken: refreshToken);
 
   @override
-  TokenPairDto expiresIn(num expiresIn) => this(expiresIn: expiresIn);
+  TokenPairDto expiresIn(int expiresIn) => this(expiresIn: expiresIn);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TokenPairDto(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -63,7 +63,7 @@ class _$TokenPairDtoCWProxyImpl implements _$TokenPairDtoCWProxy {
       expiresIn: expiresIn == const $CopyWithPlaceholder()
           ? _value.expiresIn
           // ignore: cast_nullable_to_non_nullable
-          : expiresIn as num,
+          : expiresIn as int,
     );
   }
 }
@@ -87,7 +87,7 @@ TokenPairDto _$TokenPairDtoFromJson(Map<String, dynamic> json) =>
       final val = TokenPairDto(
         accessToken: $checkedConvert('accessToken', (v) => v as String),
         refreshToken: $checkedConvert('refreshToken', (v) => v as String),
-        expiresIn: $checkedConvert('expiresIn', (v) => v as num),
+        expiresIn: $checkedConvert('expiresIn', (v) => (v as num).toInt()),
       );
       return val;
     });
